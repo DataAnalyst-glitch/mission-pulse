@@ -58,7 +58,7 @@ Records: `docs/evidence/`. Of the 20 tools, 7 are verified live and 13 are unit-
 
 ## Judge guide: 5-minute path
 1. Open **Mission Gate** in a Jira project and load the fictional PEGASUS sample: gate **CLEARED**, 6 of 6 accepted.
-2. Revision Impact tab: register the sample ICD-POWER-004 as a proposal. The gate stays CLEARED; 4 items need an impact assessment.
+2. Revision Impact tab: use sample ICD-POWER-004, then choose Propose revision. The gate stays CLEARED; 4 items need an impact assessment.
 3. Ask Rovo chat or an MCP client for the gate status and pending proposals: the answer names the proposal and its 4 items, not an all-clear.
 4. Ask what happens if the proposed revision is activated (`what-if-activation`): CLEARED now, BLOCKED after, nothing saved.
 5. As engineer and admin: record dispositions, "Approve and activate ICD-POWER-004": the gate turns BLOCKED and only re-verify items get tasks.
