@@ -56,7 +56,7 @@ Verified by the owner on a live site (details in `docs/evidence/`):
 - **MCP via Claude Code**: OAuth sign-in, a read call, a dry run and a confirmed write ([MCP_DEMO.md](docs/evidence/MCP_DEMO.md)).
 - **Gate Guard**: blocked a Gate Review issue's move to Done while the gate was BLOCKED.
 - **Onboarding**: "Set up your mission" on a fresh team-managed project adopted 3 labelled issues as MISSING evidence, and the gate showed BLOCKED 0% ([GATE_GUARD_ONBOARDING.md](docs/evidence/GATE_GUARD_ONBOARDING.md)).
-- **Publish Gate Review Pack**: created a Confluence page in a new space "Gate Reviews" with the mission, the gate (CLEARED, 6/6), the evidence matrix with Jira links, labelled SAMPLE DATA - FICTIONAL ([CONFLUENCE_DEMO.md](docs/evidence/CONFLUENCE_DEMO.md)).
+- **Publish Gate Review Pack**: created a Confluence page in a new space "Gate Reviews" with the mission, the gate (CLEARED, 6/6), the evidence matrix with Jira links, labelled SAMPLE DATA - FICTIONAL ([CONFLUENCE_DEMO.md](docs/evidence/CONFLUENCE_DEMO.md)). It was also verified on the **production** environment (v3.1.0, v7.7.0 code) on 15 Dec 2026, on one demo site with one space: Review Board > "Publish Gate Review Pack to Confluence" > choose a space > Publish returned "Page created", titled "MissionPulse Gate Review Pack: <mission name>". It needs the app installed in Confluence on the same site and at least one space.
 
 Of the 20 tools, **7 are verified live and 13 are unit-tested only** ([docs/evidence/TOOLS.md](docs/evidence/TOOLS.md)). The app as a whole has 170 unit tests (`npm test`), which cover all 20 tools, including `create-rid-for-gap`, `draft-rid-reminders`, `draft-board-minutes` and the other write tools over MCP.
 
@@ -84,7 +84,7 @@ The fictional **PEGASUS** sample: baseline ICD-POWER-003, gate CDR, six evidence
 - Jira links in agent answers are relative (`/browse/KEY`); how each client renders them is not verified.
 - Baseline parameter values exist only once a revision has set them, so the "from" check often answers "unknown parameter".
 - Space weather is one NOAA feed (advisory; unknown is not safe). No conjunction data. Teamwork Graph is not used: team impact comes from Jira assignees and components.
-- The daily brief and Gate Guard's CLEARED path are unit-tested, not verified live. The pack was published once (create); updating an existing pack page is unit-tested only.
+- The daily brief and Gate Guard's CLEARED path are unit-tested, not verified live. Publishing the pack was verified on one demo site with one space, on development and on production (15 Dec 2026); updating an existing pack page is unit-tested only.
 
 ## Not claimed
 No Teamwork Graph, no live conjunction data, no Marketplace listing, no AI approving gates, no NASA/ESA/ECSS compliance. Gate names are "NASA-style / ESA-style" only.

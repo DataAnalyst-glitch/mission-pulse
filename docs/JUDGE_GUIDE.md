@@ -39,6 +39,7 @@ Ask the same gate-status question. Details and write safety: [MCP.md](MCP.md).
 
 ## 6. Publish (optional, needs the Confluence install)
 **Review Board** tab, "Publish Gate Review Pack", choose a space: one Confluence page with the mission, gate, evidence matrix and Jira links.
+Verified on the production environment on 15 Dec 2026 (one demo site, one space): Publish returned "Page created", titled "MissionPulse Gate Review Pack: <mission name>". It needs the app installed in Confluence on the same site and at least one space.
 
 ## What to remember
 - Humans decide. No tool accepts evidence, records a disposition, closes a RID or clears a gate.
