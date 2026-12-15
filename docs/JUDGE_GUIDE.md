@@ -1,47 +1,32 @@
 # Judge guide: the 5-minute path
 
+> **Names used**
+> - **MissionPulse** is the app.
+> - **mission-pulse** is its technical name on the Atlassian install page and in the Forge developer console. Same app.
+> - **Mission Gate** is the Jira project page the app adds (the page is named "Mission Gate").
+> - **PEGASUS** is the fictional sample mission loaded by the "Load PEGASUS sample mission" button. SAMPLE DATA, not a real mission.
+
 All data below is the fictional **PEGASUS** sample mission (baseline ICD-POWER-003, gate CDR, evidence EV-001 to EV-006). It describes no real spacecraft or supplier.
-MissionPulse v7.7.0 is deployed to the production environment. The live checks recorded in the evidence files were done on the **development** environment.
+MissionPulse v7.7.0 is deployed to the production environment (app version 3.1.0). The live checks recorded in the evidence files were done on the **development** environment; the Confluence publish was also verified once on production.
 
-## 0. Install
-**Install link: provided in the Devpost submission.** (No install link is stored in this repository.)
-Install the app on a Jira site, open any Jira project, and open **Mission Gate** once and click "Allow access". To try the Confluence step, install on Confluence too.
+## The path (one route, about 5 minutes)
+1. **Install.** Use the install link provided in the Devpost submission. (No install link is stored in this repository.) To try step 9, also install the app in Confluence on the same site and make sure at least one Confluence space exists.
+2. **Open a project.** Open an existing Jira software project, or create one.
+3. **Open Mission Gate.** Open the **Mission Gate** project page. The first time, Forge asks for permission: choose **Allow access**.
+4. **Load the sample.** Choose **Load PEGASUS sample mission**.
+   *Expect:* the **Gate Overview** tab shows **CLEARED**, 6 of 6 evidence items accepted. The sample is pre-accepted so the demo starts clear, and its acceptance record says so.
+5. **Propose a change.** Open the **Revision Impact** tab, choose **Use sample ICD-POWER-004**, then **Propose revision** (needs the "Administer projects" permission; use **Preview impact** first if you like).
+   *Expect:* ICD-POWER-004 is **Proposed**. The gate stays **CLEARED**, but 4 items show *Impact assessment required*. The sample changes `sensor.fov` 60 to 75 deg, `power.budget_w` 85 to 92 and `power.redundancy` single string to hot standby.
+6. **Ask the Rovo agent (optional).** In Rovo chat pick **MissionPulse Agent** and ask "What is the gate status for the mission? List every pending proposal." (right after step 5 it names the pending proposal and its 4 items instead of an all-clear), or "What happens to the gate if we activate the proposed revision?" (CLEARED now, BLOCKED after; nothing saved). More prompts: [ROVO_AGENT.md](ROVO_AGENT.md). To try MCP instead, see [MCP.md](MCP.md); a site admin must first enable the tools.
+7. **Record dispositions.** For each item choose **Re-verify required** or **No impact** (No impact needs a written rationale of at least 10 characters).
+8. **Activate.** Choose **Approve and activate ICD-POWER-004** (needs "Administer projects").
+   *Expect:* ICD-POWER-004 is Active and the gate turns **BLOCKED** while items still await assessment or re-verification. Only Re-verify items get tasks; the page offers **Create N re-verification tasks**. Evidence can then be accepted only by a person other than its submitter, with a rationale; two users are needed to see that.
+9. **Publish to Confluence (optional).** Open the **Review Board** tab, choose **Choose Confluence space**, select a space, then **Publish Gate Review Pack to <space>**.
+   *Expect:* a "Page created" message with the page title. Verified on the production environment on 15 Dec 2026 (one demo site, one space): Publish returned "Page created", titled "MissionPulse Gate Review Pack: <mission name>". It needs the app installed in Confluence on the same site and at least one space.
 
-## 1. Open Mission Gate on sample data (30 s)
-Open **Mission Gate** in the project and choose **Load PEGASUS sample mission**. Gate Overview shows **CLEARED**, 6 of 6 evidence items accepted.
-The sample is pre-accepted so the demo starts clear, and its acceptance record says so.
-
-## 2. The revision-impact flow (2 min)
-1. **Revision Impact** tab, "Use sample ICD-POWER-004", register it. It is **Proposed**: the gate stays CLEARED, but 4 items now show *Impact assessment required*.
-   The sample changes `sensor.fov` 60 to 75 deg, `power.budget_w` 85 to 92 and `power.redundancy` single string to hot standby.
-2. An engineer records a **disposition** per item: re-verify required, or no impact with a rationale.
-3. A project admin uses **Approve & activate**. The gate turns **BLOCKED**, and only re-verify items get tasks.
-4. Evidence can then be accepted only by a person other than its submitter, with a rationale. Two users are needed to see this.
-
-## 3. Gate Guard (1 min)
-Add the **MissionPulse Gate Guard** validator to a workflow transition in the project. With the gate BLOCKED, moving the **Gate Review** issue to Done is refused.
-Recorded as verified live for the blocked path ([evidence/GATE_GUARD_ONBOARDING.md](evidence/GATE_GUARD_ONBOARDING.md)); the allowed path when CLEARED is unit-tested only.
-
-## 4. Ask the Rovo agent (1 min)
-In Rovo chat, pick **MissionPulse Agent** and ask:
-- "What is the gate status for the mission? List every pending proposal." It names the pending proposal and its 4 items instead of an all-clear.
-- "What happens to the gate if we activate the proposed revision?" Gate CLEARED now, BLOCKED after; nothing saved.
-
-More prompts: [ROVO_AGENT.md](ROVO_AGENT.md).
-
-## 5. Connect over MCP (optional, 30 s plus admin setup)
-A site admin must first enable the tools under Connected apps > MissionPulse > Tools (off by default). Then:
-```
-claude mcp add --transport http missionpulse https://mcp.atlassian.com/forge/3e9da7b7-dfeb-4f1e-9bbc-9a48c51d6b56
-```
-(The UUID is `app.id` in `manifest.yml`.) Run `/mcp`, sign in with Atlassian in the browser, and expect `missionpulse` connected with 20 tools.
-Ask the same gate-status question. Details and write safety: [MCP.md](MCP.md).
-
-## 6. Publish (optional, needs the Confluence install)
-**Review Board** tab, "Publish Gate Review Pack", choose a space: one Confluence page with the mission, gate, evidence matrix and Jira links.
-Verified on the production environment on 15 Dec 2026 (one demo site, one space): Publish returned "Page created", titled "MissionPulse Gate Review Pack: <mission name>". It needs the app installed in Confluence on the same site and at least one space.
+**Gate Guard (optional, needs a workflow edit).** Add the **MissionPulse Gate Guard** validator to a workflow transition. With the gate BLOCKED, moving the **Gate Review** issue to Done is refused. Verified live for the blocked path ([evidence/GATE_GUARD_ONBOARDING.md](evidence/GATE_GUARD_ONBOARDING.md)); the allowed path when CLEARED is unit-tested only.
 
 ## What to remember
 - Humans decide. No tool accepts evidence, records a disposition, closes a RID or clears a gate.
-- Verified live: only the items listed in [evidence/](evidence/). Everything else is unit-tested only ([evidence/TOOLS.md](evidence/TOOLS.md)).
+- 20 tools: 7 verified live and 13 unit-tested only ([evidence/TOOLS.md](evidence/TOOLS.md)). Publishing the Confluence pack was verified on development and on production once.
 - Not claimed: Teamwork Graph, live conjunction data, a Marketplace listing, or any NASA/ESA/ECSS compliance.

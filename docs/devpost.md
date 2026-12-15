@@ -61,7 +61,7 @@ Records: `docs/evidence/`. Of the 20 tools, 7 are verified live and 13 are unit-
 2. Revision Impact tab: register the sample ICD-POWER-004 as a proposal. The gate stays CLEARED; 4 items need an impact assessment.
 3. Ask Rovo chat or an MCP client for the gate status and pending proposals: the answer names the proposal and its 4 items, not an all-clear.
 4. Ask what happens if the proposed revision is activated (`what-if-activation`): CLEARED now, BLOCKED after, nothing saved.
-5. As engineer and admin: record dispositions, "Approve & activate": the gate turns BLOCKED and only re-verify items get tasks.
+5. As engineer and admin: record dispositions, "Approve and activate ICD-POWER-004": the gate turns BLOCKED and only re-verify items get tasks.
 Test data: the fictional PEGASUS mission (baseline ICD-POWER-003, gate CDR, EV-001 to EV-006; sample ICD-POWER-004 changes `sensor.fov`, `power.budget_w`, `power.redundancy`).
 To connect an MCP client: `claude mcp add --transport http missionpulse <endpoint>`, then `/mcp` and sign in. A site admin must first enable the tools.
 

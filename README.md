@@ -2,6 +2,12 @@
 
 Atlassian Forge app (Jira, UI Kit) for mission gate readiness. Version **7.7.0, deployed to the production environment** (not listed on any marketplace). The live verification below was done on the **development** environment.
 
+> **Names used**
+> - **MissionPulse** is the app.
+> - **mission-pulse** is its technical name on the Atlassian install page and in the Forge developer console. Same app.
+> - **Mission Gate** is the Jira project page the app adds (the page is named "Mission Gate").
+> - **PEGASUS** is the fictional sample mission loaded by the "Load PEGASUS sample mission" button. SAMPLE DATA, not a real mission.
+
 **A closed Jira task is not verified evidence.** A gate clears only when every evidence item is accepted by a human,
 verified against the current interface (ICD) revision, and no RID (Review Item Discrepancy) for the current gate is open.
 Humans decide gates; MissionPulse never accepts evidence, records an impact disposition, closes a RID or clears a gate.
@@ -68,11 +74,11 @@ Of the 20 tools, **7 are verified live and 13 are unit-tested only** ([docs/evid
 
 ## Judge guide: 5-minute path (needs the app installed as above)
 1. **Load data (30 s):** open **Mission Gate** in a Jira project, choose "Load PEGASUS sample mission". Gate Overview shows **CLEARED**, 6 of 6 evidence accepted (fictional, labelled SAMPLE; pre-accepted so the demo starts clear).
-2. **Propose a change (1 min):** Revision Impact tab, "Use sample ICD-POWER-004", register it. It is **Proposed**: the gate stays CLEARED, but 4 items now show *Impact assessment required*.
+2. **Propose a change (1 min):** Revision Impact tab, "Use sample ICD-POWER-004", then "Propose revision". It is **Proposed**: the gate stays CLEARED, but 4 items now show *Impact assessment required*.
 3. **Ask an agent (1 min):** in Rovo chat or an MCP client ask "What is the gate status for the mission? List every pending proposal." The answer names the pending proposal and its 4 items instead of an all-clear.
 4. **What-if (30 s):** ask "What happens to the gate if we activate the proposed revision?" (`what-if-activation`: CLEARED now, BLOCKED after; nothing saved).
-5. **Humans decide (2 min):** an engineer records a disposition per item (re-verify required, or no impact with a rationale); a project admin uses "Approve & activate"; the gate turns **BLOCKED**; only re-verify items get tasks. Evidence can then be accepted only by a person other than its submitter, with a rationale.
-6. **Publish (optional, needs the Confluence install):** Review Board tab, "Publish Gate Review Pack", choose a space: one Confluence page with the mission, gate, evidence matrix and Jira links.
+5. **Humans decide (2 min):** an engineer records a disposition per item (re-verify required, or no impact with a rationale); a project admin uses "Approve and activate ICD-POWER-004"; the gate turns **BLOCKED**; only re-verify items get tasks. Evidence can then be accepted only by a person other than its submitter, with a rationale.
+6. **Publish (optional, needs the Confluence install):** Review Board tab, "Choose Confluence space", select a space, then "Publish Gate Review Pack to <space>": one Confluence page with the mission, gate, evidence matrix and Jira links.
 Optional: ask the agent to propose a revision (dry-run plan, then confirm) and read the warning when proposals overlap.
 
 ## Test data

@@ -19,3 +19,5 @@ Re-publishing to update the same page (unit-tested: one page is created, then up
 
 ## What this does not claim
 Publishing writes a page; it accepts no evidence and clears no gate. The decision stays with the review board.
+
+Publish Gate Review Pack was also verified on the production environment on 15 Dec 2026 (one demo site, one space): Publish returned "Page created", titled "MissionPulse Gate Review Pack: <mission name>". It needs the app installed in Confluence on the same site and at least one space.
