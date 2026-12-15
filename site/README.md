@@ -18,5 +18,5 @@ Edit `js/config.js` and set `VIDEO_URL` to an `https://` link. While it is empty
 1. Repository Settings > Pages > Source: **GitHub Actions**.
 2. Push to `main`. `.github/workflows/pages.yml` uploads `site/` and deploys it.
 
-## Keeping claims honest
+## Keeping claims accurate
 Every statement should trace to `README.md` or `docs/evidence/`. Do not add Teamwork Graph, conjunction data, Marketplace, compliance or customer claims.

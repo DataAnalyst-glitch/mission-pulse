@@ -2,7 +2,7 @@
 
 These prompts are written for an MCP client (or the Rovo agent) connected to the MissionPulse MCP module.
 They use the fictional PEGASUS sample. **Section 0 is real output** from the first external MCP client run (Claude Code); prompts 1-4 below
-it are still unrun prompts, not recorded output. Nothing here is a claim about output we have not seen.
+it are still unrun prompts, not recorded output.
 
 Tools: 20 in four tiers (read, analyse, draft, confirm-first write); the list and the connect steps are in `docs/MCP_CONNECT.md`.
 `projectKey` is optional. Write tools: `propose-revision-from-text`, `create-reverification-tasks`, `create-rid-for-gap`, `comment-on-evidence-issue`.
@@ -40,7 +40,7 @@ called through the MissionPulse MCP server and returned (v7.7.0): gate CLEARED, 
 items, 4 awaiting); `otherPendingProposals` with full detail for ICD-POWER-005 and ICD-POWER-006 (2 affected items and 2 awaiting each, with Jira keys,
 subsystems and changed parameters); and `overlappingProposals` naming `sensor.fov` as changed by all three. That closes gaps (a) and (b) above for the read
 side. **Not recorded:** the content of the v7.7.0 dry-run warnings (overlap, "from" value), so gap (c) is unit-tested but its live output is not written
-down here. Tools other than `get-gate-status` and `propose-revision-from-text` over MCP are not claimed.
+down here. Over MCP, `get-gate-status` and `propose-revision-from-text` are recorded.
 
 ## 1. Where do we stand?
 > What is the gate status for the mission, and why?

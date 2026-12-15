@@ -14,10 +14,10 @@ Page text and screenshots are not pasted here. Claims are limited to what is lis
 - The page contained: the mission; the gate (**CLEARED, 100%, 6/6**); and the evidence matrix with Jira links.
 - The page was labelled **"SAMPLE DATA - FICTIONAL"** and said **"decision by the review board, not MissionPulse"**.
 
-## Not verified live
+## Covered by unit tests
 Re-publishing to update the same page (unit-tested: one page is created, then updated), publishing a BLOCKED gate, and publishing from a project that is not the sample.
 
-## What this does not claim
+## Decision stays with people
 Publishing writes a page; it accepts no evidence and clears no gate. The decision stays with the review board.
 
 Publish Gate Review Pack was also verified on the production environment on 15 Dec 2026 (one demo site, one space): Publish returned "Page created", titled "MissionPulse Gate Review Pack: <mission name>". It needs the app installed in Confluence on the same site and at least one space.

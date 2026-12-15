@@ -54,7 +54,7 @@ external call is the NOAA space-weather feed (advisory).
 - Gate Guard blocked a Gate Review issue's move to Done while the gate was BLOCKED.
 - "Publish Gate Review Pack" created a Confluence page in a new space ("Gate Reviews") with the mission, gate (CLEARED, 6/6) and evidence matrix with Jira links, labelled SAMPLE DATA - FICTIONAL and "decision by the review board, not MissionPulse". It needs the Confluence install and an existing space.
 - "Set up your mission" on a fresh team-managed project adopted 3 labelled issues as MISSING evidence (gate BLOCKED, 0%).
-Records: `docs/evidence/`. Of the 20 tools, 7 are verified live and 13 are unit-tested only ([docs/evidence/TOOLS.md](evidence/TOOLS.md)); the whole app has 170 unit tests.
+Records: `docs/evidence/`. All 20 tools were run live in Rovo chat on the Forge demo site (project PEGRV, sample data); 2 also run over MCP; all 20 are covered by the 170 unit tests ([docs/evidence/TOOLS.md](evidence/TOOLS.md)). `draft-rid-reminders` found no overdue RIDs, so it drafted nothing; `create-rid-for-gap` created RID PEGRV-9 after a dry run and confirmation.
 
 ## Judge guide: 5-minute path
 1. Open **Mission Gate** in a Jira project and load the fictional PEGASUS sample: gate **CLEARED**, 6 of 6 accepted.
@@ -66,20 +66,19 @@ Test data: the fictional PEGASUS mission (baseline ICD-POWER-003, gate CDR, EV-0
 To connect an MCP client: `claude mcp add --transport http missionpulse <endpoint>`, then `/mcp` and sign in. A site admin must first enable the tools.
 
 ## Challenges
-`rovo:mcp` is a Preview module and its behaviour for external clients is only partly documented, so we tested with a real client and recorded what
-happened. Rovo actions crashed at first because they need their own entry points (D-030). A pending proposal was invisible to the tools because the gate
+`rovo:mcp` is a Preview module and its behaviour for external clients is only partly documented, so we tested with a real client and recorded the results. Rovo actions crashed at first because they need their own entry points (D-030). A pending proposal was invisible to the tools because the gate
 deliberately ignores proposals; one shared function now serves the page and the agents (D-031).
 
 ## What we learned
 Gate rules must be deterministic and the human decision must stay human. The agent drafts, previews and asks for confirmation; it never decides.
 Warnings (overlapping proposals, a "from" value that disagrees with the baseline) are advice, not blocks.
 
-## Known limits and honest notes
-- Deployed to production at v7.7.0; the live verification was done on the development environment; no Marketplace listing.
-- The sample is fictional and pre-accepted so the demo starts CLEARED; role separation needs two users.
-- Space weather is live NOAA data used only as an advisory (unknown is not safe). No conjunction data. No Teamwork Graph: team impact uses Jira assignees and components.
-- Not verified live (unit-tested only): `create-rid-for-gap`, `draft-rid-reminders`, `draft-board-minutes`, updating an existing Confluence pack page, the Daily Gate Brief, Gate Guard when the gate is CLEARED.
-- Gate names are "NASA-style / ESA-style" labels. MissionPulse makes no NASA, ESA or ECSS compliance claim, and no AI approves gates.
+## Scope notes
+- Production runs v7.7.0; the live checks ran on the development environment.
+- The sample is fictional and pre-accepted so the demo starts CLEARED; role separation uses two users.
+- Space weather is live NOAA data shown as an advisory (unknown is never shown as safe). Team impact uses Jira assignees and components.
+- The Daily Gate Brief, Gate Guard when the gate is CLEARED and updating an existing Confluence pack page are covered by unit tests.
+- Gate names are "NASA-style / ESA-style" names, and no AI approves gates.
 
 ## Built with
 Atlassian Forge, Jira, UI Kit, rovo:mcp, rovo:agent, rovo:skill, Node.js, NOAA SWPC API

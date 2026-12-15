@@ -24,9 +24,9 @@ MissionPulse v7.7.0 is deployed to the production environment (app version 3.1.0
 9. **Publish to Confluence (optional).** Open the **Review Board** tab, choose **Choose Confluence space**, select a space, then **Publish Gate Review Pack to <space>**.
    *Expect:* a "Page created" message with the page title. Verified on the production environment on 15 Dec 2026 (one demo site, one space): Publish returned "Page created", titled "MissionPulse Gate Review Pack: <mission name>". It needs the app installed in Confluence on the same site and at least one space.
 
-**Gate Guard (optional, needs a workflow edit).** Add the **MissionPulse Gate Guard** validator to a workflow transition. With the gate BLOCKED, moving the **Gate Review** issue to Done is refused. Verified live for the blocked path ([evidence/GATE_GUARD_ONBOARDING.md](evidence/GATE_GUARD_ONBOARDING.md)); the allowed path when CLEARED is unit-tested only.
+**Gate Guard (optional, needs a workflow edit).** Add the **MissionPulse Gate Guard** validator to a workflow transition. With the gate BLOCKED, moving the **Gate Review** issue to Done is refused. Verified live for the blocked path ([evidence/GATE_GUARD_ONBOARDING.md](evidence/GATE_GUARD_ONBOARDING.md)); the allowed path when CLEARED is covered by unit tests.
 
 ## What to remember
 - Humans decide. No tool accepts evidence, records a disposition, closes a RID or clears a gate.
 - 20 tools: all exercised live in Rovo, 2 also over MCP, all 20 covered by the 170 unit tests; `draft-rid-reminders` found no overdue RIDs and drafted nothing ([evidence/TOOLS.md](evidence/TOOLS.md)). Publishing the Confluence pack was verified on development and on production once.
-- Not claimed: Teamwork Graph, live conjunction data, a Marketplace listing, or any NASA/ESA/ECSS compliance.
+- Gate names are NASA-style / ESA-style names.

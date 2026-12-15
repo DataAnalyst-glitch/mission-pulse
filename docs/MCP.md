@@ -2,7 +2,7 @@
 
 MissionPulse exposes its 20 tools through a Forge `rovo:mcp` module, so an external MCP client can use the same tools as the Rovo agent.
 This page is the short version. The full procedure, other clients and the official sources are in [MCP_CONNECT.md](MCP_CONNECT.md).
-What was and was not verified is in [evidence/MCP_DEMO.md](evidence/MCP_DEMO.md) and [evidence/TOOLS.md](evidence/TOOLS.md).
+What was verified is in [evidence/MCP_DEMO.md](evidence/MCP_DEMO.md) and [evidence/TOOLS.md](evidence/TOOLS.md).
 
 ## Why MCP
 - **Same tools, any client.** Engineers can ask about the gate from the tool they already work in (for example Claude Code) instead of opening a separate page.
@@ -39,6 +39,6 @@ Tools run with **the signed-in user's own Jira permissions**. If the user cannot
 5. **Audit.** Each write adds an audit entry with the real acting user. If the server cannot tell who is calling, the write is refused (`NO_ACTOR`).
 
 ## What is verified
-- Over MCP with Claude Code: OAuth sign-in, `get-gate-status`, and `propose-revision-from-text` (dry run, then confirmed write). **Only these two tools are recorded over MCP.**
-- The other 18 tools are exposed over MCP and covered by unit tests (`test/mcp-registry.test.js` and the tool tests). Their live MCP behaviour is not claimed.
+- Over MCP with Claude Code: OAuth sign-in, `get-gate-status`, and `propose-revision-from-text` (dry run, then confirmed write). These two tools are the ones recorded over MCP.
+- All 20 tools are exposed over MCP and covered by unit tests (`test/mcp-registry.test.js` and the tool tests); all 20 also ran live in Rovo chat.
 - `rovo:mcp` is documented by Atlassian as a Preview module, and write tools reaching external clients depend on the site admin's tool settings.

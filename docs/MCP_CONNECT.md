@@ -87,7 +87,7 @@ change the same parameter (D-033). The gate itself changes only when a project a
 
 The Forge pages do **not** say whether external MCP clients may call write-verb (`CREATE`) actions. **Tested:** Claude Code called
 `propose-revision-from-text` (dry run, then confirmed with the token) and it worked once the site admin had enabled the tools. The other three write
-tools over MCP are unit-tested only.
+tools are covered by unit tests and ran live in Rovo chat.
 
 **Warnings in the dry run (D-033).** The `propose-revision-from-text` plan can carry `warnings` (and the structured `overlappingProposals` and
 `fromValueWarnings`): another PROPOSED revision already changes the same parameter, or the stated "from" value differs from the baseline value (or the

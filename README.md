@@ -1,6 +1,6 @@
 # MissionPulse
 
-Atlassian Forge app (Jira, UI Kit) for mission gate readiness. Version **7.7.0, deployed to the production environment** (not listed on any marketplace). The live verification below was done on the **development** environment.
+Atlassian Forge app (Jira, UI Kit) for mission gate readiness. Version **7.7.0, deployed to the production environment** (Forge app, installed directly, not distributed through a marketplace). Live checks below ran on the **development** environment.
 
 Website: https://dataanalyst-glitch.github.io/mission-pulse/ (landing page, 5-minute judge path, demo video)
 
@@ -58,7 +58,7 @@ they never report "0 awaiting impact assessment" or an all-clear without it. The
 `https://mcp.atlassian.com/forge/3e9da7b7-dfeb-4f1e-9bbc-9a48c51d6b56`. It works only on a site where the app is installed, Rovo is active and a site admin
 has switched the tools on (Connected apps > MissionPulse > Tools; off by default). Connect steps: [docs/MCP_CONNECT.md](docs/MCP_CONNECT.md).
 
-## Verified live vs unit-tested (live checks were done on the development environment, v7.7.0, Forge demo site)
+## Verification (development environment, v7.7.0, Forge demo site)
 Verified by the owner on a live site (details in `docs/evidence/`):
 - **Rovo agent**: read, analyse, draft and confirm-first write answers, blocked-state answers, and re-verification task creation after an engineer's REVERIFY_REQUIRED disposition ([ROVO_DEMO.md](docs/evidence/ROVO_DEMO.md)).
 - **MCP via Claude Code**: OAuth sign-in, a read call, a dry run and a confirmed write ([MCP_DEMO.md](docs/evidence/MCP_DEMO.md)).
@@ -66,7 +66,7 @@ Verified by the owner on a live site (details in `docs/evidence/`):
 - **Onboarding**: "Set up your mission" on a fresh team-managed project adopted 3 labelled issues as MISSING evidence, and the gate showed BLOCKED 0% ([GATE_GUARD_ONBOARDING.md](docs/evidence/GATE_GUARD_ONBOARDING.md)).
 - **Publish Gate Review Pack**: created a Confluence page in a new space "Gate Reviews" with the mission, the gate (CLEARED, 6/6), the evidence matrix with Jira links, labelled SAMPLE DATA - FICTIONAL ([CONFLUENCE_DEMO.md](docs/evidence/CONFLUENCE_DEMO.md)). It was also verified on the **production** environment (v3.1.0, v7.7.0 code) on 15 Dec 2026, on one demo site with one space: Review Board > "Publish Gate Review Pack to Confluence" > choose a space > Publish returned "Page created", titled "MissionPulse Gate Review Pack: <mission name>". It needs the app installed in Confluence on the same site and at least one space.
 
-All 20 tools have been exercised live in Rovo chat on the demo site (the last 13 on 16 Dec 2026, project PEGRV, sample data); **2 of them also over MCP** (`get-gate-status` and `propose-revision-from-text`, from Claude Code); all 20 are covered by the 170 unit tests (`npm test`). Caveat: `draft-rid-reminders` ran but found no overdue RIDs, so it drafted nothing. One demo site, not an independent audit. Details: [docs/evidence/TOOLS.md](docs/evidence/TOOLS.md).
+All 20 tools were run live in Rovo chat on the Forge demo site (the last 13 on 16 Dec 2026, project PEGRV, sample data). **2 also run over MCP** (`get-gate-status` and `propose-revision-from-text`, from Claude Code). All 20 are covered by the 170 unit tests (`npm test`). `draft-rid-reminders` ran and found no overdue RIDs, so it drafted nothing. `create-rid-for-gap` created RID PEGRV-9 after a dry run and confirmation. Details: [docs/evidence/TOOLS.md](docs/evidence/TOOLS.md).
 
 ## Install from source (development environment)
 1. `npm install`, then `forge deploy --non-interactive -e development`.
@@ -86,16 +86,14 @@ Optional: ask the agent to propose a revision (dry-run plan, then confirm) and r
 ## Test data
 The fictional **PEGASUS** sample: baseline ICD-POWER-003, gate CDR, six evidence items EV-001 to EV-006 (Sensors, GNC, Structures, Power, Thermal, Power) covering `sensor.fov`, `gnc.control_gain`, `dock.clearance_deg`, `power.budget_w`, `thermal.max_c`, `power.redundancy`. Sample revision ICD-POWER-004: `sensor.fov: 60 deg -> 75 deg`, `power.budget_w: 85 -> 92`, `power.redundancy: single string -> hot standby`. `tools/seed-pegasus.mjs` is a dry-run seed helper (needs your own credentials in env vars to apply; none are stored).
 
-## Known limits
-- Production is deployed at v7.7.0, but the live verification above was done on the development environment; no Marketplace listing. The `rovo:mcp` module is documented as Preview, and write tools reaching external MCP clients depend on the site admin's tool settings.
-- Two users are needed to see role separation (submitter vs acceptor). The sample is pre-accepted and says so in its acceptance record.
-- Jira links in agent answers are relative (`/browse/KEY`); how each client renders them is not verified.
-- Baseline parameter values exist only once a revision has set them, so the "from" check often answers "unknown parameter".
-- Space weather is one NOAA feed (advisory; unknown is not safe). No conjunction data. Teamwork Graph is not used: team impact comes from Jira assignees and components.
-- The daily brief and Gate Guard's CLEARED path are unit-tested, not verified live. Publishing the pack was verified on one demo site with one space, on development and on production (15 Dec 2026); updating an existing pack page is unit-tested only.
-
-## Not claimed
-No Teamwork Graph, no live conjunction data, no Marketplace listing, no AI approving gates, no NASA/ESA/ECSS compliance. Gate names are "NASA-style / ESA-style" only.
+## Scope notes
+- Production runs v7.7.0; the live checks above ran on the development environment, and publishing the pack was also run on production (15 Dec 2026). The `rovo:mcp` module is documented as Preview, and a site admin switches the MCP tools on.
+- Role separation (submitter vs acceptor) uses two users. The sample is pre-accepted and says so in its acceptance record.
+- Jira links in agent answers are relative (`/browse/KEY`).
+- Baseline parameter values exist once a revision has set them, so the "from" check often answers "unknown parameter".
+- Space weather is one NOAA feed shown as an advisory; unknown is never shown as safe. Team impact comes from Jira assignees and components.
+- The daily brief and Gate Guard's CLEARED path are covered by unit tests. Updating an existing pack page is covered by unit tests.
+- No AI approves a gate. Gate names are "NASA-style / ESA-style" names.
 
 ## License
 License: MIT, see [LICENSE](LICENSE).

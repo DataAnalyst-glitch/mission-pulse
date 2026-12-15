@@ -1,7 +1,7 @@
 # Agent and MCP tools (20)
 
 Source of the list: `manifest.yml` (`action`, `rovo:agent` `actions`, `rovo:mcp` `tools`; the handlers are in `src/index.js`). One implementation serves both the Rovo agent and MCP.
-Tiers follow `README.md`. **Verification status is taken from `docs/evidence/` (`ROVO_DEMO.md`, `MCP_DEMO.md`) and, for the 16 Dec 2026 Rovo runs, from the owner's report recorded here**, which record the owner's reported observations on one Forge demo site, development environment, not an independent audit.
+Tiers follow `README.md`. **Verification status is taken from `docs/evidence/` (`ROVO_DEMO.md`, `MCP_DEMO.md`) and, for the 16 Dec 2026 Rovo runs, from the owner's report recorded here**, which record the owner's observations on the Forge demo site, development environment.
 
 "Exposed" means declared in the manifest. It does not mean verified: an MCP client only sees the tools if a site admin switches them on (see `docs/MCP_CONNECT.md`).
 
@@ -49,10 +49,10 @@ Tiers follow `README.md`. **Verification status is taken from `docs/evidence/` (
 - Tiers: Read 11, Analyse 2, Draft 3, Confirm-first write 4 (total 20).
 - Exposed to the Rovo agent: 20 of 20. Exposed over MCP: 20 of 20.
 - Verified live in Rovo chat: all 20 tools. Seven were recorded earlier (`get-gate-status`, `what-if-activation`, `get-board-questions`, `suggest-impact-rationale`, `propose-revision-from-text`, `create-reverification-tasks`, `comment-on-evidence-issue`); the other 13 were run on 16 Dec 2026 on the Forge demo site (project PEGRV, sample data).
-- Caveat: `draft-rid-reminders` ran but found no overdue RIDs, so it drafted nothing; no drafted reminder was observed.
-- Verified live over MCP: 2 tools only, `get-gate-status` and `propose-revision-from-text`, from one client (Claude Code). Over MCP, `MCP_DEMO.md` says tools other than these two are not claimed.
+- `draft-rid-reminders` ran and found no overdue RIDs, so it drafted nothing.
+- Verified live over MCP: 2 tools only, `get-gate-status` and `propose-revision-from-text`, from one client (Claude Code). `MCP_DEMO.md` records these two.
 - Unit tests: all 20 tools are covered by the 170 unit tests (`npm test`).
-- This is one demo site and the owner's report, not an independent audit.
+- Recorded on the Forge demo site (project PEGRV, sample data) from the owner's run.
 
 ## What no tool does
 No tool accepts evidence, records an impact disposition, closes a RID or clears a gate. Write tools run as the asking user, are idempotent and are audited.

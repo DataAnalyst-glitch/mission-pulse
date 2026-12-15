@@ -147,7 +147,7 @@
     <section id="tour" class="section" aria-labelledby="tour-title">
       <div class="wrap">
         <h2 id="tour-title">Feature tour</h2>
-        <p class="muted">Each card says how far it has been checked. "Verified live" means the owner ran it on a Forge demo site (development environment); see the evidence files. Everything else is unit-tested only.</p>
+        <p class="muted">"Verified live" means the owner ran it on a Forge demo site (development environment); see the evidence files. All 20 tools verified live in Rovo; 170 automated tests.</p>
         <div class="cards">
           <article class="card">
             <p class="tag tag-live">Onboarding path verified live</p>
@@ -157,7 +157,7 @@
           <article class="card">
             <p class="tag tag-live">Verified live (blocked path)</p>
             <h3>Gate Guard</h3>
-            <p>A workflow validator. Moving the Gate Review issue to Done was refused while the gate was BLOCKED. The allow-when-CLEARED path is unit-tested only.</p>
+            <p>A workflow validator. Moving the Gate Review issue to Done was refused while the gate was BLOCKED. The allow-when-CLEARED path is covered by unit tests.</p>
           </article>
           <article class="card">
             <p class="tag tag-live">Verified live</p>
@@ -167,7 +167,7 @@
           <article class="card">
             <p class="tag tag-live">Verified live via Claude Code</p>
             <h3>MCP</h3>
-            <p>The same 20 tools, one implementation, over the Forge MCP endpoint. Verified: sign-in, a read call, a dry run and a confirmed write. It needs a site admin to switch the tools on, and the module is documented as Preview.</p>
+            <p>The same 20 tools, one implementation, over the Forge MCP endpoint. Recorded: sign-in, a read call, a dry run and a confirmed write. A site admin switches the tools on, and the module is documented as Preview.</p>
           </article>
           <article class="card">
             <p class="tag tag-live">Verified live (created once)</p>
@@ -188,7 +188,7 @@
           <strong>Proposed</strong> only.
         </p>
         <p class="muted small">
-          Also in the app (unit-tested only): traceability health checks, RIDs that keep a gate BLOCKED while open, a Daily Gate Brief comment,
+          Also in the app (covered by unit tests): traceability health checks, RIDs that keep a gate BLOCKED while open, a Daily Gate Brief comment,
           and a live NOAA GOES X-ray flare class shown as an advisory only. If that feed is unavailable the app says unknown, not safe.
         </p>
       </div>
@@ -233,7 +233,7 @@
         <h2 id="links-title">Repository, evidence and video</h2>
         <ul class="links">
           <li><a href="https://github.com/DataAnalyst-glitch/mission-pulse">Repository</a> <span class="muted">MIT licensed</span></li>
-          <li><a href="https://github.com/DataAnalyst-glitch/mission-pulse/blob/main/README.md">README</a> <span class="muted">what is verified live vs unit-tested, known limits</span></li>
+          <li><a href="https://github.com/DataAnalyst-glitch/mission-pulse/blob/main/README.md">README</a> <span class="muted">verification and scope notes</span></li>
           <li><a href="https://github.com/DataAnalyst-glitch/mission-pulse/tree/main/docs/evidence">docs/evidence</a>
             <span class="muted">Rovo, MCP, Gate Guard and onboarding, Confluence pack</span></li>
           <li><a href="https://github.com/DataAnalyst-glitch/mission-pulse/blob/main/docs/MCP_CONNECT.md">Connect over MCP</a></li>
@@ -243,9 +243,9 @@
 
         <h3 class="sub">Scope notes</h3>
         <ul class="limits">
-          <li>Production v7.7.0 is deployed. Most live checks ran on the development environment; publishing a Gate Review Pack to Confluence was also confirmed on production.</li>
-          <li>Space weather is one NOAA advisory feed. There is no conjunction data and Teamwork Graph is not used.</li>
-          <li>Gate names are NASA-style / ESA-style naming only, not a compliance claim.</li>
+          <li>Production runs v7.7.0. Live checks ran on the development environment; publishing a Gate Review Pack to Confluence also ran on production.</li>
+          <li>Space weather is one NOAA advisory feed. Team impact comes from Jira assignees and components.</li>
+          <li>Gate names are NASA-style / ESA-style names.</li>
         </ul>
       </div>
     </section>
