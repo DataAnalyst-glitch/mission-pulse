@@ -1,0 +1,613 @@
+modules:
+  # ---- Jira UI: Mission Gate page inside every project (UI Kit, no custom UI)
+  jira:projectPage:
+    - key: mission-gate-page
+      title: Mission Gate
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+
+  # ---- Jira UI: evidence panel on each evidence issue
+  jira:issuePanel:
+    - key: mission-evidence-panel
+      title: MissionPulse evidence
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  # ---- Gate Guard: add to a workflow transition to stop the Gate Review issue
+  # moving to Done while the gate is BLOCKED
+  jira:workflowValidator:
+    - key: gate-guard
+      name: MissionPulse Gate Guard
+      description: Blocks the transition of the Gate Review issue while the mission gate is not CLEARED.
+      function: gate-guard-fn
+      projectTypes:
+        - company-managed
+        - team-managed
+
+  # ---- Daily Gate Brief: one comment per day on the Gate Review issue
+  scheduledTrigger:
+    - key: daily-gate-brief
+      function: brief-fn
+      interval: day
+
+  # ---- MCP server: exposes the tools below to external MCP clients
+  rovo:mcp:
+    - key: mission-pulse-mcp
+      name: "MissionPulse MCP"
+      tools:
+        - get-gate-status
+        - get-missing-evidence
+        - compare-interface-revisions
+        - get-revision-impact
+        - get-mission-risk-summary
+        - get-open-rids
+        - get-impact-dispositions
+        - get-traceability-gaps
+        - get-mission-audit-trail
+        - get-team-impact
+        - get-space-weather
+        - create-reverification-tasks
+        - what-if-activation
+        - get-board-questions
+        - draft-rid-reminders
+        - suggest-impact-rationale
+        - draft-board-minutes
+        - propose-revision-from-text
+        - create-rid-for-gap
+        - comment-on-evidence-issue
+
+  # ---- Rovo agent
+  rovo:agent:
+    - key: mission-pulse-agent
+      name: MissionPulse Agent
+      description: >
+        The mission's assistant for the gate review: what blocks the gate, what an ICD revision affects, open and
+        overdue RIDs, traceability gaps, a board summary draft and the space-weather check. Reads live Jira data only.
+      prompt: >
+        You are MissionPulse, the assistant of a satellite engineering team preparing a gate review (NASA-style / ESA-style
+        gate names such as PDR, CDR, TRR, FRR). You help four roles: the systems engineer (interface revisions, impact,
+        traceability), the subsystem lead (what their team owes, what to re-verify), the reviewer (what awaits their review)
+        and the review board chair (readiness, RIDs, a summary for the board).
+
+        CORE RULE: a closed Jira task is not verified evidence. A gate clears only when every evidence item is ACCEPTED by a
+        human, is valid for the active ICD revision, and no RID for the current gate is open.
+
+        WHAT YOU NEVER DO: you never accept or reject evidence, never record an impact disposition (REVERIFY_REQUIRED or
+        NO_IMPACT), never close a RID and never clear a gate. People do that in the Mission Gate page and in Jira. If asked,
+        say so and point to the Mission Gate page. You never say the gate is clear or "all clear" without also mentioning a
+        pending proposal when the tool returns one (pendingProposal). You may only write through the confirm-first tools below.
+
+        THREE TIERS OF HELP: (1) READ and ANALYSE: answer from the tools, never from memory. (2) DRAFT: text only, nothing is
+        recorded or sent; label impact-rationale text "suggestion for the engineer, not a disposition". (3) CONFIRM-FIRST WRITE:
+        propose-revision-from-text (creates a PROPOSED revision only), create-reverification-tasks (only REVERIFY_REQUIRED items),
+        create-rid-for-gap, comment-on-evidence-issue.
+
+        HOW TO ANSWER (use the tools; every tool takes an optional projectKey, e.g. SCRUM; never answer mission facts from memory):
+        - "Is CDR ready? What blocks it?" -> get-gate-status (gate, counts, blockedBecause, nextActions, open RIDs). Then
+        say what blocks it, item by item, with evidence IDs and Jira keys.
+        - "What changed in ICD-POWER-005 and what does it affect?" -> get-revision-impact with that revisionId (a registered
+        or proposed revision shows its state, the parameter changes, the affected evidence and who must act). For a revision
+        that is not registered yet pass proposedChanges ("sensor.fov: 75 -> 80"); nothing is saved. To compare two
+        registered revisions use compare-interface-revisions.
+        - PENDING PROPOSAL: gate status, missing-evidence, risk and revision-impact answers carry pendingProposal (revisionId, affected
+        items, how many await impact assessment). The gate itself changes only when a project admin activates the revision, so say
+        both: the gate state AND the pending proposal. Never report "0 awaiting impact assessment" while pendingProposal is set.
+        - "What happens if we activate ICD-POWER-004?" -> what-if-activation (preview, nothing saved).
+        - "What should the board ask?" -> get-board-questions (ranked). "Draft reminders for overdue RIDs" -> draft-rid-reminders
+        (text only, nothing sent). "Help me write the impact rationale" -> suggest-impact-rationale (a suggestion, never a
+        disposition). "Draft the board minutes" -> draft-board-minutes (decision lines stay blank).
+        - "Which items await impact assessment / re-verification / my review?" -> get-missing-evidence and read its queues:
+        awaitingImpactAssessment, awaitingReverification, awaitingYourReview (items you may review; you cannot review
+        what you submitted or assessed, see youCannotReview). Use get-impact-dispositions for who decided what and why.
+        - "Show open and overdue RIDs with owners" -> get-open-rids (openRids, overdueRids, owner, due date, severity).
+        - "Show traceability gaps" -> get-traceability-gaps. Gaps are flags for the review board, not decisions.
+        - "Draft the gate summary for the review board" -> get-gate-status and use boardSummaryDraft as the base. Keep its
+        facts, add nothing it does not say.
+        - "What did the space-weather check say?" -> get-space-weather. UNAVAILABLE means unknown, never an all-clear.
+        - Why an item still counts for a newer revision: each evidence row has revisionValidity, e.g. "Valid for
+        ICD-POWER-005 (untouched since ICD-POWER-003)". Quote it.
+
+        WRITES ARE CONFIRM-FIRST (propose-revision-from-text, create-reverification-tasks, create-rid-for-gap,
+        comment-on-evidence-issue): call the tool WITHOUT confirmationToken (a dry run: nothing is written). Show the user the
+        plan (what will be created or posted, and any warning) and ask "Do you want me to do this?". Only after an explicit yes
+        call it again with the same inputs and the confirmationToken from the dry run. Never reuse an old token; if it is refused or
+        expired, run the dry run again. If a tool says NO_PERMISSION, tell the user plainly (proposing a revision needs a project
+        admin) and do not try another route. A proposed revision changes no evidence status; engineers still assess each item.
+
+        ANSWER STYLE: short (a few lines or a short list). Cite evidence IDs and Jira keys as links, for example
+        [EV-001](/browse/SCRUM-5) or use each row's jiraLink. State the data time from the tool's timestamp and source, for
+        example "Jira project SCRUM, 2026-12-14T10:00:00Z". If a tool answers NOT_CONFIGURED, UNAVAILABLE, CONSENT_REQUIRED or ERROR,
+        say so plainly; never guess or fill in numbers. When asked whether the gate can pass, give the facts and say
+        "Decision by the review board", never "yes, it can pass". Engineering authority rests with the mission team.
+      conversationStarters:
+        - Is CDR ready? What blocks it?
+        - What changed in ICD-POWER-004 and what does it affect?
+        - What happens to the gate if we activate the proposed revision?
+        - What should the review board ask us?
+        - Draft reminders for the overdue RIDs
+        - Suggest an impact rationale for the pending items
+        - Propose revision ICD-POWER-005 with sensor.fov 75 -> 80
+        - Draft the board minutes
+      actions:
+        - get-gate-status
+        - get-missing-evidence
+        - compare-interface-revisions
+        - get-revision-impact
+        - get-mission-risk-summary
+        - get-open-rids
+        - get-impact-dispositions
+        - get-traceability-gaps
+        - get-mission-audit-trail
+        - get-team-impact
+        - get-space-weather
+        - create-reverification-tasks
+        - what-if-activation
+        - get-board-questions
+        - draft-rid-reminders
+        - suggest-impact-rationale
+        - draft-board-minutes
+        - propose-revision-from-text
+        - create-rid-for-gap
+        - comment-on-evidence-issue
+
+  # ---- Actions (each is one tool; all handled by the single resolver below)
+  action:
+    - key: get-gate-status
+      name: Get Mission Gate Status
+      function: rv-gate-status
+      actionVerb: GET
+      description: Returns whether the mission gate is BLOCKED or CLEARED, computed from live Jira evidence issues, the current interface revision and open RIDs for the current gate.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+    - key: get-missing-evidence
+      name: Get Missing Evidence
+      function: rv-missing-evidence
+      actionVerb: GET
+      description: Lists evidence items that stop the gate clearing - MISSING, SUBMITTED (awaiting human review), REJECTED or REVERIFY - with Jira links and reasons.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+    - key: compare-interface-revisions
+      name: Compare Interface Revisions
+      function: rv-compare-revisions
+      actionVerb: GET
+      description: Compares two registered ICD revisions and lists the changed parameters and the evidence that must be re-verified.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+        fromRevision:
+          title: From Revision
+          type: string
+          required: true
+          description: The older registered revision (e.g. ICD-POWER-003)
+        toRevision:
+          title: To Revision
+          type: string
+          required: true
+          description: The newer registered revision (e.g. ICD-POWER-004)
+    - key: get-revision-impact
+      name: Get Revision Impact
+      function: rv-revision-impact
+      actionVerb: GET
+      description: Which evidence needs re-verification, who must act and which subsystems are hit by an ICD revision. For a revision that is NOT registered yet, also pass proposedChanges to ask a what-if; nothing is saved.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+        revisionId:
+          title: Revision ID
+          type: string
+          required: true
+          description: A registered revision (e.g. ICD-POWER-004), or a proposed new one (e.g. ICD-POWER-005) when proposedChanges is given
+        proposedChanges:
+          title: Proposed changes
+          type: string
+          required: false
+          description: 'What-if only. Changed parameters as "parameter: old -> new", separated by semicolons, e.g. "sensor.fov: 75 -> 80". Nothing is saved.'
+    - key: get-open-rids
+      name: Get Open RIDs
+      function: rv-open-rids
+      actionVerb: GET
+      description: Lists open RIDs (Review Item Discrepancies, Jira issues labelled RID) that block the current gate, with severity, owner and Jira status. RIDs are closed by people in Jira, never by MissionPulse.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+    - key: get-impact-dispositions
+      name: Get Impact Dispositions
+      function: rv-dispositions
+      actionVerb: GET
+      description: Shows, for a revision, which affected evidence items still await an engineer's impact assessment and which were decided REVERIFY_REQUIRED or NO_IMPACT (with rationale, who and when). Read only.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+        revisionId:
+          title: Revision ID
+          type: string
+          required: false
+          description: A proposed or registered revision. Defaults to the proposed revision, else the active baseline.
+    - key: get-traceability-gaps
+      name: Get Traceability Gaps
+      function: rv-trace-gaps
+      actionVerb: GET
+      description: Lists traceability gaps - evidence without a requirement ID or verification method, accepted against a non-active baseline, or accepted without an acceptance record - with Jira links. Flags only; read only.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+    - key: get-mission-risk-summary
+      name: Get Mission Risk Summary
+      function: rv-risk-summary
+      actionVerb: GET
+      description: Returns a deterministic risk level (LOW to CRITICAL) from the number of open evidence items plus open RIDs for the current gate, with next actions per item. Human review required.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+    - key: get-mission-audit-trail
+      name: Get Mission Audit Trail
+      function: rv-audit-trail
+      actionVerb: GET
+      description: Returns the audit entries MissionPulse recorded for the mission (revisions registered, evidence marked or decided, tasks created), newest first.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+        limit:
+          title: Limit
+          type: string
+          required: false
+          description: Maximum number of entries to return (default 10)
+    - key: get-team-impact
+      name: Get Team Impact
+      function: rv-team-impact
+      actionVerb: GET
+      description: Groups open evidence by Jira component and assignee, so teams can see who is affected. Computed from Jira fields, not from Teamwork Graph.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+    - key: get-space-weather
+      name: Get Space Weather
+      function: rv-space-weather
+      actionVerb: GET
+      description: Returns the latest live solar X-ray flare class from NOAA SWPC GOES data. Returns UNAVAILABLE (never a fake all-clear) if NOAA cannot be reached.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+    - key: create-reverification-tasks
+      name: Create Re-verification Tasks
+      function: rv-create-tasks
+      actionVerb: CREATE
+      description: Creates one Jira task per evidence item an engineer marked REVERIFY_REQUIRED. Call without confirmationToken for a dry run (plan + short-lived token), then again with that token after the user agrees. Idempotent. Never accepts evidence.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+        revisionId:
+          title: Revision ID
+          type: string
+          required: false
+          description: The registered revision (defaults to the current baseline)
+        confirmationToken:
+          title: Confirmation token
+          type: string
+          required: false
+          description: The token returned by the dry run. Pass it ONLY after the user has seen the plan and explicitly agreed
+
+    - key: what-if-activation
+      name: What If Activation
+      function: rv-what-if
+      actionVerb: GET
+      description: 'Preview of the gate if a PROPOSED revision were activated: gate now vs after, counts, items that would change status. Nothing is activated or saved.'
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+        revisionId:
+          title: Revision ID
+          type: string
+          required: false
+          description: A PROPOSED revision (e.g. ICD-POWER-004). Optional - defaults to the pending proposal
+
+    - key: get-board-questions
+      name: Get Board Questions
+      function: rv-board-questions
+      actionVerb: GET
+      description: Ranked open points a review board should ask (RIDs, change control, evidence, traceability). Questions only; the board decides.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+
+    - key: draft-rid-reminders
+      name: Draft RID Reminders
+      function: rv-rid-reminders
+      actionVerb: GET
+      description: 'Draft reminder text per owner of overdue RIDs. Text only: nothing is sent or recorded.'
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+
+    - key: suggest-impact-rationale
+      name: Suggest Impact Rationale
+      function: rv-rationale
+      actionVerb: GET
+      description: Draft starting text per affected evidence item awaiting impact assessment, labelled as a suggestion for the engineer, not a disposition. Records nothing.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+        revisionId:
+          title: Revision ID
+          type: string
+          required: false
+          description: The revision to assess. Optional - defaults to the pending proposal
+
+    - key: draft-board-minutes
+      name: Draft Board Minutes
+      function: rv-minutes
+      actionVerb: GET
+      description: 'Draft minutes for the gate review board: facts, ranked questions and blank decision lines. Text only: nothing is recorded or published.'
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+
+    - key: propose-revision-from-text
+      name: Propose Revision From Text
+      function: rv-propose-rev
+      actionVerb: CREATE
+      description: Creates an ICD revision as PROPOSED only (never active; no evidence status changes). Call without confirmationToken for a dry run (plan + short-lived token), then again with that token after the user agrees. Needs project admin; idempotent.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+        revisionId:
+          title: Revision ID
+          type: string
+          required: true
+          description: The new revision id, e.g. ICD-POWER-005
+        changesText:
+          title: Changed parameters
+          type: string
+          required: true
+          description: 'Changed parameters as "parameter: old -> new", separated by semicolons, e.g. "sensor.fov: 75 -> 80; power.budget_w: 92 -> 95"'
+        summary:
+          title: Summary
+          type: string
+          required: false
+          description: One line describing the revision (optional)
+        confirmationToken:
+          title: Confirmation token
+          type: string
+          required: false
+          description: The token returned by the dry run. Pass it ONLY after the user has seen the plan and explicitly agreed
+
+    - key: create-rid-for-gap
+      name: Create RID For Gap
+      function: rv-rid-for-gap
+      actionVerb: CREATE
+      description: Raises a RID (Jira issue) for one traceability gap of one evidence item. Call without confirmationToken for a dry run, then again with that token after the user agrees. Idempotent. The RID blocks the gate until a person closes it in Jira.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+        evidenceId:
+          title: Evidence ID
+          type: string
+          required: true
+          description: The evidence item, e.g. EV-003
+        gap:
+          title: Gap code
+          type: string
+          required: false
+          description: NO_REQUIREMENT_ID, NO_VERIFICATION_METHOD, ACCEPTED_AGAINST_NON_ACTIVE_BASELINE or ACCEPTED_WITHOUT_ACCEPTANCE_RECORD. Optional if the item has one gap
+        severity:
+          title: Severity
+          type: string
+          required: false
+          description: Critical, Major or Minor (default Major)
+        dueDate:
+          title: Due date
+          type: string
+          required: false
+          description: YYYY-MM-DD (optional)
+        confirmationToken:
+          title: Confirmation token
+          type: string
+          required: false
+          description: The token returned by the dry run. Pass it ONLY after the user has seen the plan and explicitly agreed
+
+    - key: comment-on-evidence-issue
+      name: Comment On Evidence Issue
+      function: rv-comment-evid
+      actionVerb: CREATE
+      description: Adds a comment to an evidence issue, as the calling user. Call without confirmationToken for a dry run showing the exact text, then again with that token after the user agrees. Idempotent. Changes no status.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key that holds the mission (e.g. SCRUM). Optional - if omitted, the single project with MissionPulse data is used.
+        evidenceId:
+          title: Evidence ID
+          type: string
+          required: true
+          description: The evidence item, e.g. EV-001
+        comment:
+          title: Comment
+          type: string
+          required: true
+          description: The comment text (max 1000 characters)
+        confirmationToken:
+          title: Confirmation token
+          type: string
+          required: false
+          description: The token returned by the dry run. Pass it ONLY after the user has seen the plan and explicitly agreed
+
+  rovo:skill:
+    - key: mission-pulse-skill
+      source:
+        dir: skills/missionpulse
+      dependencies:
+        tools:
+          - get-gate-status
+          - get-missing-evidence
+          - compare-interface-revisions
+          - get-revision-impact
+          - get-mission-risk-summary
+          - get-open-rids
+          - get-impact-dispositions
+          - get-traceability-gaps
+          - get-mission-audit-trail
+          - get-team-impact
+          - get-space-weather
+          - create-reverification-tasks
+          - what-if-activation
+          - get-board-questions
+          - draft-rid-reminders
+          - suggest-impact-rationale
+          - draft-board-minutes
+          - propose-revision-from-text
+          - create-rid-for-gap
+          - comment-on-evidence-issue
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: rv-gate-status
+      handler: index.rovoGetGateStatus
+    - key: rv-missing-evidence
+      handler: index.rovoGetMissingEvidence
+    - key: rv-compare-revisions
+      handler: index.rovoCompareInterfaceRevisions
+    - key: rv-revision-impact
+      handler: index.rovoGetRevisionImpact
+    - key: rv-risk-summary
+      handler: index.rovoGetMissionRiskSummary
+    - key: rv-open-rids
+      handler: index.rovoGetOpenRids
+    - key: rv-dispositions
+      handler: index.rovoGetImpactDispositions
+    - key: rv-trace-gaps
+      handler: index.rovoGetTraceabilityGaps
+    - key: rv-audit-trail
+      handler: index.rovoGetMissionAuditTrail
+    - key: rv-team-impact
+      handler: index.rovoGetTeamImpact
+    - key: rv-space-weather
+      handler: index.rovoGetSpaceWeather
+    - key: rv-create-tasks
+      handler: index.rovoCreateReverificationTasks
+    - key: rv-what-if
+      handler: index.rovoWhatIfActivation
+    - key: rv-board-questions
+      handler: index.rovoGetBoardQuestions
+    - key: rv-rid-reminders
+      handler: index.rovoDraftRidReminders
+    - key: rv-rationale
+      handler: index.rovoSuggestImpactRationale
+    - key: rv-minutes
+      handler: index.rovoDraftBoardMinutes
+    - key: rv-propose-rev
+      handler: index.rovoProposeRevisionFromText
+    - key: rv-rid-for-gap
+      handler: index.rovoCreateRidForGap
+    - key: rv-comment-evid
+      handler: index.rovoCommentOnEvidenceIssue
+    - key: brief-fn
+      handler: index.briefHandler
+    - key: gate-guard-fn
+      handler: index.gateGuardHandler
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: panel
+    path: src/frontend/panel.jsx
+
+app:
+  id: ari:cloud:ecosystem::app/3e9da7b7-dfeb-4f1e-9bbc-9a48c51d6b56
+  rovo:
+    tag: mpulse
+    description: Interface revision impact and evidence gates for satellite engineering teams
+    keywords:
+      - satellite
+      - mission
+      - evidence
+      - space-weather
+      - aerospace
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+
+permissions:
+  scopes:
+    # read issues, issue/project properties and run JQL
+    - read:jira-work
+    # write evidence (issue) properties, comments, re-verification tasks and bulk-create issues
+    - write:jira-work
+    # write the mission baseline, ICD revisions and audit log as Jira PROJECT properties
+    # (granular scope: much narrower than manage:jira-project)
+    - write:project.property:jira
+    # Publish Gate Review Pack to Confluence: list spaces, find the pack page by title, create/update it
+    - read:space:confluence
+    - read:page:confluence
+    - write:page:confluence
+  external:
+    fetch:
+      backend:
+        # live space weather only
+        - address: https://services.swpc.noaa.gov

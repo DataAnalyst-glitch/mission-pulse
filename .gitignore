@@ -1,0 +1,12 @@
+node_modules/
+.idea/
+/.forge/
+AGENTS.md
+.claude/settings.local.json
+
+# Secrets and local state (never commit)
+.env
+.env.*
+*.pem
+*.key
+.forge/

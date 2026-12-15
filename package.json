@@ -1,0 +1,18 @@
+{
+  "name": "mission-pulse",
+  "version": "2.1.0",
+  "description": "MissionPulse - interface revision impact and evidence gates for satellite engineering teams, built on Atlassian Forge",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "lint": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^1.0.0",
+    "react": "^18.3.1"
+  }
+}

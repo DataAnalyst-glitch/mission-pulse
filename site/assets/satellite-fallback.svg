@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" role="img">
+  <title>Satellite with a sensor field of view widening from 60 to 75 degrees</title>
+  <rect width="600" height="440" fill="#08101f"/>
+  <g fill="#fff" opacity=".7">
+    <circle cx="40" cy="50" r="1.5"/><circle cx="120" cy="380" r="1.2"/><circle cx="260" cy="30" r="1.4"/>
+    <circle cx="560" cy="60" r="1.5"/><circle cx="500" cy="410" r="1.2"/><circle cx="30" cy="250" r="1.2"/>
+    <circle cx="420" cy="20" r="1.1"/><circle cx="580" cy="300" r="1.3"/><circle cx="200" cy="420" r="1.2"/>
+  </g>
+  <!-- 75 degree cone (after the change), amber -->
+  <polygon points="250,220 482,74 482,366" fill="#ffb454" opacity=".22"/>
+  <polyline points="250,220 482,74 482,366 250,220" fill="none" stroke="#ffb454" stroke-width="2"/>
+  <!-- 60 degree cone (baseline), cyan -->
+  <polygon points="250,220 450,104 450,336" fill="#5fd3ff" opacity=".25"/>
+  <polyline points="250,220 450,104 450,336 250,220" fill="none" stroke="#5fd3ff" stroke-width="2" stroke-dasharray="6 5"/>
+  <!-- panels -->
+  <g fill="#12326b" stroke="#5a8fd8" stroke-width="2">
+    <rect x="30" y="176" width="110" height="88"/><rect x="140" y="176" width="0" height="88"/>
+    <rect x="30" y="176" width="55" height="44"/><rect x="85" y="220" width="55" height="44"/>
+  </g>
+  <rect x="140" y="217" width="40" height="6" fill="#7d8797"/>
+  <!-- body -->
+  <rect x="180" y="180" width="70" height="80" rx="4" fill="#aab4c4" stroke="#dfe6f0" stroke-width="2"/>
+  <rect x="180" y="205" width="70" height="14" fill="#c9a227"/>
+  <rect x="246" y="208" width="14" height="24" rx="3" fill="#2b3345" transform="translate(0,-2)"/>
+  <!-- labels -->
+  <g font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="700">
+    <text x="410" y="50" fill="#ffb454">75° after change</text>
+    <text x="410" y="400" fill="#5fd3ff">60° baseline</text>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+# MissionPulse
+
+Atlassian Forge app (Jira, UI Kit) for mission gate readiness. Version **7.7.0, development environment only** (not deployed to production, not listed on any marketplace).
+
+**A closed Jira task is not verified evidence.** A gate clears only when every evidence item is accepted by a human,
+verified against the current interface (ICD) revision, and no RID (Review Item Discrepancy) for the current gate is open.
+Humans decide gates; MissionPulse never accepts evidence, records an impact disposition, closes a RID or clears a gate.
+
+![MissionPulse cover: requirement to evidence to gate decision, with the PDR to Launch gate line, Atlassian MCP with 20 tools, Rovo agent and "Human decides"](docs/assets/MissionPulse-cover3d.png)
+
+**Demo video:** <https://youtu.be/ZGbygS0IkJU>
+Category: Apps for Specialized Industries. Also aimed at: Best app with Atlassian MCP, Best Agents - Rovo.
+
+## What it does (summary)
+When a supplier changes an interface (ICD) revision, MissionPulse shows which evidence is now stale, asks an engineer to assess the impact, and keeps the gate
+BLOCKED until a person has accepted current evidence. It adds a Rovo agent and an MCP server over the same 20 tools, a workflow validator, a daily brief and a Confluence pack.
+Humans decide every gate; the app never accepts evidence, records a disposition, closes a RID or clears a gate.
+
+## Docs
+- [Judge guide (5-minute path)](docs/JUDGE_GUIDE.md)
+- [Rovo agent](docs/ROVO_AGENT.md), [MCP](docs/MCP.md) (full procedure: [MCP_CONNECT.md](docs/MCP_CONNECT.md))
+- [How MissionPulse uses Atlassian](docs/ATLASSIAN_USAGE.md)
+- [All 20 tools with verification status](docs/evidence/TOOLS.md), [evidence records](docs/evidence/)
+
+## Features
+- **Mission Gate** project page (5 tabs): Gate Overview, Evidence Matrix, Revision Impact, Review Board, Audit Trail.
+- **Set up your mission**: pick a template (gate names only, NASA-style or ESA-style), adopt your existing issues as
+  evidence by label or JQL (status MISSING until a person submits real evidence). Or load the fictional PEGASUS sample mission (labelled SAMPLE).
+- **Issue panel**: set Requirement ID, Verification method, Subsystem, interface parameters, radiation sensitivity and test window.
+- **Change control**: a supplier ICD revision is **Proposed** (the active baseline does not change). Evidence covering a changed parameter becomes **Impact assessment required**; an engineer records a **disposition** (re-verify required, or no impact with a rationale). A project admin approves and activates the revision (**Active**; the previous one becomes **Superseded**). Only re-verify-required items get tasks.
+- **Acceptance record**: accepting evidence needs a rationale and stores who/when/baseline/method; the submitter cannot accept their own evidence.
+- **Traceability health**: flags evidence without a requirement ID or verification method, accepted against a non-active baseline (not flagged when the item is untouched by later revisions or an engineer recorded NO IMPACT), or accepted without an acceptance record.
+- **RIDs**: raise a RID (a Jira issue labelled `RID`) with severity, owner and due date; OVERDUE when open past its due date; the gate stays BLOCKED while one is open. People close RIDs in Jira.
+- **Gate Guard** workflow validator (add it to a transition), **Daily Gate Brief** comment, optional **Gate Review Pack** page in Confluence.
+- **Live NOAA GOES X-ray flare class** as an advisory only; if it is unavailable the app says unknown, not safe.
+
+## 20 agent tools (Rovo agent and MCP, one implementation)
+| Tier | Tools | Effect |
+|---|---|---|
+| Read (11) | `get-gate-status`, `get-missing-evidence`, `get-open-rids`, `get-impact-dispositions`, `get-traceability-gaps`, `get-revision-impact`, `compare-interface-revisions`, `get-mission-risk-summary`, `get-team-impact`, `get-mission-audit-trail`, `get-space-weather` | nothing written |
+| Analyse (2) | `what-if-activation`, `get-board-questions` | nothing written |
+| Draft (3) | `draft-rid-reminders`, `suggest-impact-rationale`, `draft-board-minutes` | text only; nothing recorded or sent |
+| Confirm-first write (4) | `propose-revision-from-text` (PROPOSED only), `create-reverification-tasks`, `create-rid-for-gap`, `comment-on-evidence-issue` | dry run returns a plan and a one-time token (15 min); executes only with that token; idempotent; audited with the real user; runs as that user |
+
+While a revision is PROPOSED the read tools return `pendingProposal` (D-031), full detail for every further proposal and `overlappingProposals` (D-033), so
+they never report "0 awaiting impact assessment" or an all-clear without it. The propose dry run warns (without blocking) about overlapping proposals and a
+"from" value that differs from the baseline. No tool accepts evidence, records a disposition, closes a RID or clears a gate.
+
+**MCP endpoint pattern:** `https://mcp.atlassian.com/forge/<appId>`, where `<appId>` is the UUID in `app.id` of `manifest.yml`; for this app
+`https://mcp.atlassian.com/forge/3e9da7b7-dfeb-4f1e-9bbc-9a48c51d6b56`. It works only on a site where the app is installed, Rovo is active and a site admin
+has switched the tools on (Connected apps > MissionPulse > Tools; off by default). Connect steps: [docs/MCP_CONNECT.md](docs/MCP_CONNECT.md).
+
+## Verified live vs unit-tested (development v7.7.0, Forge demo site)
+Verified by the owner on a live site (details in `docs/evidence/`):
+- **Rovo agent**: read, analyse, draft and confirm-first write answers, blocked-state answers, and re-verification task creation after an engineer's REVERIFY_REQUIRED disposition ([ROVO_DEMO.md](docs/evidence/ROVO_DEMO.md)).
+- **MCP via Claude Code**: OAuth sign-in, a read call, a dry run and a confirmed write ([MCP_DEMO.md](docs/evidence/MCP_DEMO.md)).
+- **Gate Guard**: blocked a Gate Review issue's move to Done while the gate was BLOCKED.
+- **Onboarding**: "Set up your mission" on a fresh team-managed project adopted 3 labelled issues as MISSING evidence, and the gate showed BLOCKED 0% ([GATE_GUARD_ONBOARDING.md](docs/evidence/GATE_GUARD_ONBOARDING.md)).
+- **Publish Gate Review Pack**: created a Confluence page in a new space "Gate Reviews" with the mission, the gate (CLEARED, 6/6), the evidence matrix with Jira links, labelled SAMPLE DATA - FICTIONAL ([CONFLUENCE_DEMO.md](docs/evidence/CONFLUENCE_DEMO.md)).
+
+Of the 20 tools, **7 are verified live and 13 are unit-tested only** ([docs/evidence/TOOLS.md](docs/evidence/TOOLS.md)). The app as a whole has 170 unit tests (`npm test`), which cover all 20 tools, including `create-rid-for-gap`, `draft-rid-reminders`, `draft-board-minutes` and the other write tools over MCP.
+
+## Install (development environment)
+1. `npm install`, then `forge deploy --non-interactive -e development`.
+2. `forge install -e development --product jira --site <your-site>.atlassian.net` (you run this yourself; the first install asks to approve the scopes). To use "Publish Gate Review Pack", also install on Confluence (a Confluence space must exist to publish into): `forge install -e development --product confluence --site <your-site>.atlassian.net`.
+3. In a Jira project open **Mission Gate** and click "Allow access" once.
+4. For MCP: a site admin enables the tools (see above). Add the Gate Guard validator to a workflow transition if you want it.
+
+## Judge guide: 5-minute path (needs the app installed as above)
+1. **Load data (30 s):** open **Mission Gate** in a Jira project, choose "Load PEGASUS sample mission". Gate Overview shows **CLEARED**, 6 of 6 evidence accepted (fictional, labelled SAMPLE; pre-accepted so the demo starts clear).
+2. **Propose a change (1 min):** Revision Impact tab, "Use sample ICD-POWER-004", register it. It is **Proposed**: the gate stays CLEARED, but 4 items now show *Impact assessment required*.
+3. **Ask an agent (1 min):** in Rovo chat or an MCP client ask "What is the gate status for the mission? List every pending proposal." The answer names the pending proposal and its 4 items instead of an all-clear.
+4. **What-if (30 s):** ask "What happens to the gate if we activate the proposed revision?" (`what-if-activation`: CLEARED now, BLOCKED after; nothing saved).
+5. **Humans decide (2 min):** an engineer records a disposition per item (re-verify required, or no impact with a rationale); a project admin uses "Approve & activate"; the gate turns **BLOCKED**; only re-verify items get tasks. Evidence can then be accepted only by a person other than its submitter, with a rationale.
+6. **Publish (optional, needs the Confluence install):** Review Board tab, "Publish Gate Review Pack", choose a space: one Confluence page with the mission, gate, evidence matrix and Jira links.
+Optional: ask the agent to propose a revision (dry-run plan, then confirm) and read the warning when proposals overlap.
+
+## Test data
+The fictional **PEGASUS** sample: baseline ICD-POWER-003, gate CDR, six evidence items EV-001 to EV-006 (Sensors, GNC, Structures, Power, Thermal, Power) covering `sensor.fov`, `gnc.control_gain`, `dock.clearance_deg`, `power.budget_w`, `thermal.max_c`, `power.redundancy`. Sample revision ICD-POWER-004: `sensor.fov: 60 deg -> 75 deg`, `power.budget_w: 85 -> 92`, `power.redundancy: single string -> hot standby`. `tools/seed-pegasus.mjs` is a dry-run seed helper (needs your own credentials in env vars to apply; none are stored).
+
+## Known limits
+- Development environment only; no production deploy, no Marketplace listing. The `rovo:mcp` module is documented as Preview, and write tools reaching external MCP clients depend on the site admin's tool settings.
+- Two users are needed to see role separation (submitter vs acceptor). The sample is pre-accepted and says so in its acceptance record.
+- Jira links in agent answers are relative (`/browse/KEY`); how each client renders them is not verified.
+- Baseline parameter values exist only once a revision has set them, so the "from" check often answers "unknown parameter".
+- Space weather is one NOAA feed (advisory; unknown is not safe). No conjunction data. Teamwork Graph is not used: team impact comes from Jira assignees and components.
+- The daily brief and Gate Guard's CLEARED path are unit-tested, not verified live. The pack was published once (create); updating an existing pack page is unit-tested only.
+
+## Not claimed
+No Teamwork Graph, no live conjunction data, no Marketplace listing, no AI approving gates, no NASA/ESA/ECSS compliance. Gate names are "NASA-style / ESA-style" only.
+
+## License
+MIT, see [LICENSE](LICENSE).
+
+## Develop
+`npm install`, `npm test`, `forge lint`, `forge deploy --non-interactive -e development`. Decisions and scopes: [docs/decisions.md](docs/decisions.md). Working rules: [CLAUDE.md](CLAUDE.md). Agent skill text: [skills/missionpulse/SKILL.md](skills/missionpulse/SKILL.md).

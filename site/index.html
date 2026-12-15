@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MissionPulse: evidence that is current, traceable and reviewable</title>
+  <meta name="description" content="MissionPulse is a Forge app for Jira that tracks mission evidence against interface (ICD) revisions and shows gate readiness. Humans decide gates. Sample data is fictional.">
+  <meta name="theme-color" content="#070b14">
+  <!-- The page loads nothing from other origins: every script, style and image is local. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>MissionPulse</a>
+      <ul class="nav-links">
+        <li class="opt"><a href="#problem">Problem</a></li>
+        <li class="opt"><a href="#how">How it works</a></li>
+        <li class="opt"><a href="#tour">Features</a></li>
+        <li class="opt"><a href="#humans">Humans decide</a></li>
+        <li><a href="#judge">Judge path</a></li>
+        <li><a href="#links">Links</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Forge app for Jira · Codegeist 2026 submission</p>
+          <h1 id="hero-title">A closed task is not verified evidence.</h1>
+          <p class="lead">
+            When a supplier changes an interface, MissionPulse shows which evidence is now stale and what must be
+            re-verified before the review board decides.
+          </p>
+          <ul class="chips" aria-label="Facts about this project">
+            <li>Development environment only</li>
+            <li>MIT licensed, public repo</li>
+            <li class="chip-warn">Sample data is fictional (mission PEGASUS-1)</li>
+          </ul>
+          <p class="cta">
+            <a class="btn btn-primary" href="#judge">Take the 5-minute judge path</a>
+            <!-- Shown by js/main.js only when VIDEO_URL in js/config.js is not empty. -->
+            <a class="btn" id="video-btn" href="#" hidden>Watch the demo video</a>
+            <a class="btn" href="https://github.com/DataAnalyst-glitch/mission-pulse">View the repository</a>
+          </p>
+        </div>
+
+        <figure class="stage" id="stage">
+          <!-- Static fallback: shown when WebGL is missing, when the user prefers reduced motion,
+               and until the 3D scene has loaded. js/hero.js adds .is-3d to hide it. -->
+          <div class="stage-view">
+          <img class="stage-fallback" src="assets/satellite-fallback.svg" width="600" height="440"
+               alt="Illustration of a satellite with a solar panel. A sensor cone shows a 60 degree field of view and a wider 75 degree field of view after a supplier change.">
+          <canvas id="hero-canvas" aria-hidden="true"></canvas>
+          <div class="fov-readout" aria-hidden="true">
+            <span class="fov-label">Sensor field of view</span>
+            <span class="fov-value" id="fov-value">60°</span>
+          </div>
+          </div>
+          <figcaption>
+            Illustration: a supplier changes a sensor's field of view from 60° to 75°. Fictional sample (PEGASUS-1).
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section id="problem" class="section" aria-labelledby="problem-title">
+      <div class="wrap">
+        <h2 id="problem-title">The problem: the supplier changed the interface, and the tasks still say Done</h2>
+        <div class="two-col">
+          <div>
+            <p>
+              A review board needs more than green tickets. Evidence collected against interface revision A says nothing
+              about revision B. Jira will happily show every verification task as Done after the supplier moves a
+              parameter, and nobody is told that the evidence is now stale.
+            </p>
+            <p>
+              MissionPulse treats the interface (ICD) revision as the thing evidence is verified against. When a new
+              revision is proposed it finds the evidence that covers a changed parameter and asks a person to assess the impact.
+            </p>
+            <p class="note">In the fictional PEGASUS sample: the gate starts <strong>CLEARED</strong> with 6 of 6 evidence items accepted.
+              After revision ICD-POWER-004 is proposed, 4 items show <em>Impact assessment required</em>. After a person
+              approves and activates it, the gate turns <strong>BLOCKED</strong>.</p>
+          </div>
+          <div class="panel" role="group" aria-labelledby="rev-title">
+            <p class="panel-tag">SAMPLE DATA, FICTIONAL</p>
+            <h3 id="rev-title">Sample revision ICD-POWER-004</h3>
+            <p class="muted small">Proposed against baseline ICD-POWER-003. The active baseline does not change until a human activates it.</p>
+            <table class="diff">
+              <caption class="visually-hidden">Parameter changes in the sample revision</caption>
+              <thead><tr><th scope="col">Parameter</th><th scope="col">Was</th><th scope="col">Now</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>sensor.fov</code></th><td>60 deg</td><td class="changed">75 deg</td></tr>
+                <tr><th scope="row"><code>power.budget_w</code></th><td>85</td><td class="changed">92</td></tr>
+                <tr><th scope="row"><code>power.redundancy</code></th><td>single string</td><td class="changed">hot standby</td></tr>
+              </tbody>
+            </table>
+            <ol class="gate-flow" aria-label="Gate state in the sample">
+              <li><span class="state state-ok">CLEARED</span> 6 of 6 accepted</li>
+              <li><span class="state state-warn">PROPOSED</span> gate unchanged, 4 items need assessment</li>
+              <li><span class="state state-bad">BLOCKED</span> after a human activates the revision</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how" class="section alt" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How it works: revision, impact, disposition, gate</h2>
+        <ol class="steps">
+          <li>
+            <h3><span class="step-n">1</span> Revision</h3>
+            <p>A supplier ICD revision is registered as <strong>Proposed</strong>. The Active baseline stays as it is.</p>
+          </li>
+          <li>
+            <h3><span class="step-n">2</span> Impact</h3>
+            <p>Evidence covering a changed parameter becomes <strong>Impact assessment required</strong>. Nothing is re-verified automatically.</p>
+          </li>
+          <li>
+            <h3><span class="step-n">3</span> Disposition</h3>
+            <p>An engineer records a <strong>disposition</strong> per item: re-verify required, or no impact with a written rationale.</p>
+          </li>
+          <li>
+            <h3><span class="step-n">4</span> Activate</h3>
+            <p>A project admin approves and activates the revision. The old one becomes Superseded. Only re-verify items get tasks.</p>
+          </li>
+          <li>
+            <h3><span class="step-n">5</span> Gate</h3>
+            <p>A gate clears only when all evidence is accepted by a human, verified against the current revision, and no RID for that gate is open.</p>
+          </li>
+        </ol>
+        <p class="callout">Humans decide at steps 3, 4 and 5. MissionPulse never accepts evidence, records a disposition, closes a RID or clears a gate.</p>
+      </div>
+    </section>
+
+    <!-- ============ FEATURE TOUR ============ -->
+    <section id="tour" class="section" aria-labelledby="tour-title">
+      <div class="wrap">
+        <h2 id="tour-title">Feature tour</h2>
+        <p class="muted">Each card says how far it has been checked. "Verified live" means the owner ran it on a Forge demo site (development environment); see the evidence files. Everything else is unit-tested only.</p>
+        <div class="cards">
+          <article class="card">
+            <p class="tag tag-live">Onboarding path verified live</p>
+            <h3>Mission Gate</h3>
+            <p>A Jira project page with five tabs: Gate Overview, Evidence Matrix, Revision Impact, Review Board and Audit Trail.</p>
+          </article>
+          <article class="card">
+            <p class="tag tag-live">Verified live (blocked path)</p>
+            <h3>Gate Guard</h3>
+            <p>A workflow validator. Moving the Gate Review issue to Done was refused while the gate was BLOCKED. The allow-when-CLEARED path is unit-tested only.</p>
+          </article>
+          <article class="card">
+            <p class="tag tag-live">Verified live</p>
+            <h3>Rovo agent</h3>
+            <p>20 tools in four tiers: 11 read, 2 analyse, 3 draft, 4 confirm-first write. Answers include pending proposals, so it never reports an all-clear it cannot support.</p>
+          </article>
+          <article class="card">
+            <p class="tag tag-live">Verified live via Claude Code</p>
+            <h3>MCP</h3>
+            <p>The same 20 tools, one implementation, over the Forge MCP endpoint. Verified: sign-in, a read call, a dry run and a confirmed write. It needs a site admin to switch the tools on, and the module is documented as Preview.</p>
+          </article>
+          <article class="card">
+            <p class="tag tag-live">Verified live (created once)</p>
+            <h3>Confluence pack</h3>
+            <p>"Publish Gate Review Pack" writes one Confluence page: mission, gate, and the evidence matrix with Jira links. The sample page was labelled SAMPLE DATA - FICTIONAL.</p>
+          </article>
+          <article class="card">
+            <p class="tag tag-live">Verified live (one fresh project)</p>
+            <h3>Onboarding</h3>
+            <p>"Set up your mission" adopts existing issues as evidence by label or JQL. They start as MISSING until a person submits real evidence. In the live check the gate showed BLOCKED, 0%.</p>
+          </article>
+        </div>
+
+        <h3 class="sub">Confirm-first writes</h3>
+        <p>
+          Write tools return a dry-run plan and a one-time token that expires after 15 minutes. They execute only with that token,
+          are idempotent, are audited with the real user and run as that user. Revisions proposed by an agent are
+          <strong>Proposed</strong> only.
+        </p>
+        <p class="muted small">
+          Also in the app (unit-tested only): traceability health checks, RIDs that keep a gate BLOCKED while open, a Daily Gate Brief comment,
+          and a live NOAA GOES X-ray flare class shown as an advisory only. If that feed is unavailable the app says unknown, not safe.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ HUMANS DECIDE ============ -->
+    <section id="humans" class="section alt" aria-labelledby="humans-title">
+      <div class="wrap">
+        <h2 id="humans-title">Humans decide</h2>
+        <ul class="principles">
+          <li><strong>No code path decides for a person.</strong> Nothing accepts evidence, records an impact disposition, closes a RID or clears a gate on its own.</li>
+          <li><strong>Proposals never auto-re-verify.</strong> A proposal needs an impact assessment first. Only re-verify-required dispositions get tasks.</li>
+          <li><strong>Acceptance needs a rationale and a second person.</strong> The submitter cannot accept their own evidence. Each acceptance record stores who, when, baseline and method.</li>
+          <li><strong>Writes are dry-run first.</strong> Agent write tools show a plan and need a one-time token before anything changes.</li>
+          <li><strong>Unknown is not safe.</strong> If the NOAA space-weather feed is unavailable, the app says unknown, not safe.</li>
+          <li><strong>No AI approving gates.</strong> Agents read, analyse and draft. People decide.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ JUDGE PATH ============ -->
+    <section id="judge" class="section" aria-labelledby="judge-title">
+      <div class="wrap">
+        <h2 id="judge-title">5-minute judge path</h2>
+        <p class="install" role="note"><strong>Install:</strong> Install link is provided in the Devpost submission</p>
+        <p class="muted">Needs the app installed in a Jira site. The sample mission is fictional.</p>
+        <ol class="judge">
+          <li><strong>Load data (30 s).</strong> Open <strong>Mission Gate</strong> in a Jira project and choose "Load PEGASUS sample mission". Gate Overview shows <strong>CLEARED</strong>, 6 of 6 evidence accepted (fictional, labelled SAMPLE; pre-accepted so the demo starts clear).</li>
+          <li><strong>Propose a change (1 min).</strong> Revision Impact tab, "Use sample ICD-POWER-004", register it. It is <strong>Proposed</strong>: the gate stays CLEARED, but 4 items now show <em>Impact assessment required</em>.</li>
+          <li><strong>Ask an agent (1 min).</strong> In Rovo chat or an MCP client ask "What is the gate status for the mission? List every pending proposal." The answer names the pending proposal and its 4 items instead of an all-clear.</li>
+          <li><strong>What-if (30 s).</strong> Ask "What happens to the gate if we activate the proposed revision?" (<code>what-if-activation</code>: CLEARED now, BLOCKED after; nothing saved).</li>
+          <li><strong>Humans decide (2 min).</strong> An engineer records a disposition per item (re-verify required, or no impact with a rationale); a project admin uses "Approve &amp; activate"; the gate turns <strong>BLOCKED</strong>; only re-verify items get tasks. Evidence can then be accepted only by a person other than its submitter, with a rationale.</li>
+          <li><strong>Publish (optional, needs the Confluence install).</strong> Review Board tab, "Publish Gate Review Pack", choose a space: one Confluence page with the mission, gate, evidence matrix and Jira links.</li>
+        </ol>
+        <p class="muted small">Optional: ask the agent to propose a revision (dry-run plan, then confirm) and read the warning when proposals overlap.</p>
+      </div>
+    </section>
+
+    <!-- ============ LINKS ============ -->
+    <section id="links" class="section alt" aria-labelledby="links-title">
+      <div class="wrap">
+        <h2 id="links-title">Repository, evidence and video</h2>
+        <ul class="links">
+          <li><a href="https://github.com/DataAnalyst-glitch/mission-pulse">Repository</a> <span class="muted">MIT licensed</span></li>
+          <li><a href="https://github.com/DataAnalyst-glitch/mission-pulse/blob/main/README.md">README</a> <span class="muted">what is verified live vs unit-tested, known limits</span></li>
+          <li><a href="https://github.com/DataAnalyst-glitch/mission-pulse/tree/main/docs/evidence">docs/evidence</a>
+            <span class="muted">Rovo, MCP, Gate Guard and onboarding, Confluence pack</span></li>
+          <li><a href="https://github.com/DataAnalyst-glitch/mission-pulse/blob/main/docs/MCP_CONNECT.md">Connect over MCP</a></li>
+          <li><a href="https://github.com/DataAnalyst-glitch/mission-pulse/blob/main/docs/decisions.md">Decisions and scopes</a></li>
+          <li id="video-item" hidden><a id="video-link" href="#">Demo video</a></li>
+        </ul>
+
+        <h3 class="sub">Known limits, stated up front</h3>
+        <ul class="limits">
+          <li>Development environment only. Not deployed to production and not listed on any marketplace.</li>
+          <li>Space weather is a single NOAA feed, advisory only. There is no conjunction data. Teamwork Graph is not used.</li>
+          <li>Gate names are "NASA-style / ESA-style" only. This is not a compliance claim of any kind.</li>
+          <li>The verification results are the owner's reported observations from one demo site, not an independent audit.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CLOSING ============ -->
+    <section class="closing" aria-label="Closing statement">
+      <div class="wrap">
+        <p class="closing-line">MissionPulse doesn't decide whether a spacecraft is ready. It makes sure the engineering evidence behind that decision is current, traceable, and reviewable.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>All sample data is fictional.</strong> Mission PEGASUS-1, its evidence items and its interface revisions are invented for the demo and describe no real spacecraft or supplier.</p>
+      <p class="muted small">MIT licensed. Jira, Confluence, Rovo and Forge are trademarks of Atlassian. This is an independent hackathon project and is not endorsed by Atlassian. three.js (MIT) is bundled locally for the 3D illustration.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
