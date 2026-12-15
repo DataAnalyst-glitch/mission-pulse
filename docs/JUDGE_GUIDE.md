@@ -1,7 +1,7 @@
 # Judge guide: the 5-minute path
 
 All data below is the fictional **PEGASUS** sample mission (baseline ICD-POWER-003, gate CDR, evidence EV-001 to EV-006). It describes no real spacecraft or supplier.
-MissionPulse runs in the **development** environment only.
+MissionPulse v7.7.0 is deployed to the production environment. The live checks recorded in the evidence files were done on the **development** environment.
 
 ## 0. Install
 **Install link: provided in the Devpost submission.** (No install link is stored in this repository.)

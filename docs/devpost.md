@@ -75,7 +75,7 @@ Gate rules must be deterministic and the human decision must stay human. The age
 Warnings (overlapping proposals, a "from" value that disagrees with the baseline) are advice, not blocks.
 
 ## Known limits and honest notes
-- Development environment only; not deployed to production; no Marketplace listing.
+- Deployed to production at v7.7.0; the live verification was done on the development environment; no Marketplace listing.
 - The sample is fictional and pre-accepted so the demo starts CLEARED; role separation needs two users.
 - Space weather is live NOAA data used only as an advisory (unknown is not safe). No conjunction data. No Teamwork Graph: team impact uses Jira assignees and components.
 - Not verified live (unit-tested only): `create-rid-for-gap`, `draft-rid-reminders`, `draft-board-minutes`, updating an existing Confluence pack page, the Daily Gate Brief, Gate Guard when the gate is CLEARED.

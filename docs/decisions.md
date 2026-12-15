@@ -32,7 +32,7 @@ consenting"; the logs showed the 401 on exactly that call while the reads before
    Jira's own per-user permission check.
 
 **Consequences.**
-- Major version bump; admin re-consent via `forge install --upgrade` (development done; production not deployed).
+- Major version bump; admin re-consent via `forge install --upgrade` (development done; production deployed later, see D-036).
 - Loading the sample and registering a revision need "Administer projects" in the project. The page and
   the service explain this instead of showing a bare 403.
 - Audit-log writes tolerate a 403 (the comment on the issue then remains the audit record).
@@ -317,7 +317,7 @@ fingerprint covers the inputs only, so warnings never invalidate a plan. Log not
 
 ## Live verification record and documentation sync (D-034)
 
-**D-034 What is verified live as of v7.7.0 (development only; production untouched).** Reported by the owner on the Forge demo site (<your-site>)
+**D-034 What is verified live as of v7.7.0 (at that time development only; production was later deployed, see D-036).** Reported by the owner on the Forge demo site (<your-site>)
 and recorded in `docs/evidence/`: (1) the Rovo agent across read, analyse, draft and confirm-first write, with blocked-state answers and re-verification
 task creation after an engineer's REVERIFY_REQUIRED disposition (`ROVO_DEMO.md`); (2) MCP via Claude Code: read, dry run, confirmed write (`MCP_DEMO.md`);
 (3) the Gate Guard validator blocking the Gate Review issue's move to Done while the gate is BLOCKED, and (4) "Set up your mission" on a fresh team-managed
@@ -335,3 +335,7 @@ supersedes the "not verified live" remark on publishing in D-034; updating an ex
 Also observed live (site not specified in the owner's report): onboarding on a fresh team-managed project (3 labelled issues adopted as MISSING, gate BLOCKED 0%), Gate Guard, and the re-verification
 task created only after an engineer's REVERIFY_REQUIRED disposition. The repository is MIT licensed (`LICENSE`, `package.json`; copyright holder and year as
 approved by the owner). No scope change, no production deploy.
+
+## Production release (D-036)
+
+**D-036 Production deployed at v7.7.0.** With explicit owner approval the production environment was deployed from the same code and manifest as development v7.7.0 (production app version 3.1.0, a minor bump of major version 3, so no scope change and no new admin consent for installs already on major 3). Live verification (`docs/evidence/`) was done on the development environment only. Installs still on the older major version 2 need an interactive `forge install --upgrade` with admin consent. No scope change.

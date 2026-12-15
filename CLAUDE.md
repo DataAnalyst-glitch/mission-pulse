@@ -4,7 +4,7 @@ Forge (UI Kit only) app for Jira. Core rule: **a closed Jira task is not verifie
 evidence is ACCEPTED by a human, verified against the current ICD revision, and no RID for the current gate is open.
 
 ## Hard rules
-- Deploy to the **development** environment only. Never production. Never run `forge login`.
+- Production deploys need explicit owner approval. Never run `forge login`.
 - Never print tokens or install links. Never enter credentials. Do not touch other apps or sites.
 - No scope change without asking the owner first; stop and report. Scopes are justified in `docs/decisions.md`.
 - Humans decide gates: no code path may accept evidence, record an impact disposition, close a RID or clear a gate on its own.
@@ -24,5 +24,5 @@ evidence is ACCEPTED by a human, verified against the current ICD revision, and 
 
 ## Commands
 - `npm test` must be green. `forge lint` after any manifest change.
-- Deploy: `forge deploy --non-interactive -e development`. Upgrade install only if scopes changed.
+- Deploy: `forge deploy --non-interactive -e development`; production only with explicit owner approval. Upgrade install only if scopes changed.
 - Commits end with `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.

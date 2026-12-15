@@ -1,6 +1,6 @@
 # MissionPulse
 
-Atlassian Forge app (Jira, UI Kit) for mission gate readiness. Version **7.7.0, development environment only** (not deployed to production, not listed on any marketplace).
+Atlassian Forge app (Jira, UI Kit) for mission gate readiness. Version **7.7.0, deployed to the production environment** (not listed on any marketplace). The live verification below was done on the **development** environment.
 
 **A closed Jira task is not verified evidence.** A gate clears only when every evidence item is accepted by a human,
 verified against the current interface (ICD) revision, and no RID (Review Item Discrepancy) for the current gate is open.
@@ -50,7 +50,7 @@ they never report "0 awaiting impact assessment" or an all-clear without it. The
 `https://mcp.atlassian.com/forge/3e9da7b7-dfeb-4f1e-9bbc-9a48c51d6b56`. It works only on a site where the app is installed, Rovo is active and a site admin
 has switched the tools on (Connected apps > MissionPulse > Tools; off by default). Connect steps: [docs/MCP_CONNECT.md](docs/MCP_CONNECT.md).
 
-## Verified live vs unit-tested (development v7.7.0, Forge demo site)
+## Verified live vs unit-tested (live checks were done on the development environment, v7.7.0, Forge demo site)
 Verified by the owner on a live site (details in `docs/evidence/`):
 - **Rovo agent**: read, analyse, draft and confirm-first write answers, blocked-state answers, and re-verification task creation after an engineer's REVERIFY_REQUIRED disposition ([ROVO_DEMO.md](docs/evidence/ROVO_DEMO.md)).
 - **MCP via Claude Code**: OAuth sign-in, a read call, a dry run and a confirmed write ([MCP_DEMO.md](docs/evidence/MCP_DEMO.md)).
@@ -60,7 +60,7 @@ Verified by the owner on a live site (details in `docs/evidence/`):
 
 Of the 20 tools, **7 are verified live and 13 are unit-tested only** ([docs/evidence/TOOLS.md](docs/evidence/TOOLS.md)). The app as a whole has 170 unit tests (`npm test`), which cover all 20 tools, including `create-rid-for-gap`, `draft-rid-reminders`, `draft-board-minutes` and the other write tools over MCP.
 
-## Install (development environment)
+## Install from source (development environment)
 1. `npm install`, then `forge deploy --non-interactive -e development`.
 2. `forge install -e development --product jira --site <your-site>.atlassian.net` (you run this yourself; the first install asks to approve the scopes). To use "Publish Gate Review Pack", also install on Confluence (a Confluence space must exist to publish into): `forge install -e development --product confluence --site <your-site>.atlassian.net`.
 3. In a Jira project open **Mission Gate** and click "Allow access" once.
@@ -79,7 +79,7 @@ Optional: ask the agent to propose a revision (dry-run plan, then confirm) and r
 The fictional **PEGASUS** sample: baseline ICD-POWER-003, gate CDR, six evidence items EV-001 to EV-006 (Sensors, GNC, Structures, Power, Thermal, Power) covering `sensor.fov`, `gnc.control_gain`, `dock.clearance_deg`, `power.budget_w`, `thermal.max_c`, `power.redundancy`. Sample revision ICD-POWER-004: `sensor.fov: 60 deg -> 75 deg`, `power.budget_w: 85 -> 92`, `power.redundancy: single string -> hot standby`. `tools/seed-pegasus.mjs` is a dry-run seed helper (needs your own credentials in env vars to apply; none are stored).
 
 ## Known limits
-- Development environment only; no production deploy, no Marketplace listing. The `rovo:mcp` module is documented as Preview, and write tools reaching external MCP clients depend on the site admin's tool settings.
+- Production is deployed at v7.7.0, but the live verification above was done on the development environment; no Marketplace listing. The `rovo:mcp` module is documented as Preview, and write tools reaching external MCP clients depend on the site admin's tool settings.
 - Two users are needed to see role separation (submitter vs acceptor). The sample is pre-accepted and says so in its acceptance record.
 - Jira links in agent answers are relative (`/browse/KEY`); how each client renders them is not verified.
 - Baseline parameter values exist only once a revision has set them, so the "from" check often answers "unknown parameter".

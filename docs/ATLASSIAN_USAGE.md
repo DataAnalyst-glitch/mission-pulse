@@ -19,4 +19,4 @@ It is shown as an advisory. If the feed is unavailable the app says unknown, not
 
 ## What is not used or claimed
 No Teamwork Graph (team impact comes from Jira assignees and components), no live conjunction data, no Marketplace listing, and no compliance claim: gate names are "NASA-style / ESA-style" only.
-Development environment only; not deployed to production.
+Deployed to production at v7.7.0. The live verification recorded in `docs/evidence/` was done on the development environment.
