@@ -2,6 +2,8 @@
 
 Atlassian Forge app (Jira, UI Kit) for mission gate readiness. Version **7.7.0, deployed to the production environment** (not listed on any marketplace). The live verification below was done on the **development** environment.
 
+Website: https://dataanalyst-glitch.github.io/mission-pulse/ (landing page, 5-minute judge path, demo video)
+
 > **Names used**
 > - **MissionPulse** is the app.
 > - **mission-pulse** is its technical name on the Atlassian install page and in the Forge developer console. Same app.
