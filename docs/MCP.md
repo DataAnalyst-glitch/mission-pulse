@@ -39,6 +39,6 @@ Tools run with **the signed-in user's own Jira permissions**. If the user cannot
 5. **Audit.** Each write adds an audit entry with the real acting user. If the server cannot tell who is calling, the write is refused (`NO_ACTOR`).
 
 ## What is verified
-- Over MCP with Claude Code: OAuth sign-in, `get-gate-status`, and `propose-revision-from-text` (dry run, then confirmed write). These two tools are the ones recorded over MCP.
-- All 20 tools are exposed over MCP and covered by unit tests (`test/mcp-registry.test.js` and the tool tests); all 20 also ran live in Rovo chat.
+- Over MCP with Claude Code: OAuth sign-in and all 20 tools (development, project PEGRV, sample data). Names: `get-gate-status`, `get-missing-evidence`, `get-open-rids`, `get-impact-dispositions`, `get-traceability-gaps`, `get-revision-impact`, `compare-interface-revisions`, `get-mission-risk-summary`, `get-team-impact`, `get-mission-audit-trail`, `get-space-weather`, `what-if-activation`, `get-board-questions`, `draft-rid-reminders`, `suggest-impact-rationale`, `draft-board-minutes`, `create-reverification-tasks`, `create-rid-for-gap`, `comment-on-evidence-issue` and `propose-revision-from-text`. `create-reverification-tasks` returned NOTHING_TO_CREATE, so no confirmed call was possible for it.
+- All 20 tools are exposed over MCP and covered by unit tests (`test/mcp-registry.test.js` and the tool tests); all 20 also ran live in Rovo chat and over MCP.
 - `rovo:mcp` is documented by Atlassian as a Preview module, and write tools reaching external clients depend on the site admin's tool settings.

@@ -50,11 +50,11 @@ external call is the NOAA space-weather feed (advisory).
 
 ## What worked, with evidence (development v7.7.0, Forge demo site, reported by the owner)
 - Rovo agent: read, analyse, draft and confirm-first write answers, blocked-state answers, and re-verification task creation after an engineer's REVERIFY_REQUIRED disposition.
-- MCP via Claude Code: OAuth sign-in, a read call, a dry run and a confirmed write. A real finding from that run (other pending proposals listed by name only, no warning when three proposals changed the same parameter) was fixed in v7.7.0 (D-033).
+- MCP via Claude Code: OAuth sign-in and all 20 tools run, including confirmed writes on the fictional PEGRV project. A real finding from that run (other pending proposals listed by name only, no warning when three proposals changed the same parameter) was fixed in v7.7.0 (D-033).
 - Gate Guard blocked a Gate Review issue's move to Done while the gate was BLOCKED.
 - "Publish Gate Review Pack" created a Confluence page in a new space ("Gate Reviews") with the mission, gate (CLEARED, 6/6) and evidence matrix with Jira links, labelled SAMPLE DATA - FICTIONAL and "decision by the review board, not MissionPulse". It needs the Confluence install and an existing space.
 - "Set up your mission" on a fresh team-managed project adopted 3 labelled issues as MISSING evidence (gate BLOCKED, 0%).
-Records: `docs/evidence/`. All 20 tools were run live in Rovo chat on the Forge demo site (project PEGRV, sample data); 2 also run over MCP; all 20 are covered by the 170 unit tests ([docs/evidence/TOOLS.md](evidence/TOOLS.md)). `draft-rid-reminders` found no overdue RIDs, so it drafted nothing; `create-rid-for-gap` created RID PEGRV-9 after a dry run and confirmation.
+Records: `docs/evidence/`. All 20 tools were run live in Rovo chat on the Forge demo site (project PEGRV, sample data); all 20 also run over MCP from Claude Code (development, PEGRV; `create-reverification-tasks` had nothing to create); all 20 are covered by the 170 unit tests ([docs/evidence/TOOLS.md](evidence/TOOLS.md)). `draft-rid-reminders` found no overdue RIDs, so it drafted nothing; `create-rid-for-gap` created RIDs PEGRV-9 (Rovo) and PEGRV-10 (MCP) after a dry run and confirmation.
 
 ## Judge guide: 5-minute path
 1. Open **Mission Gate** in a Jira project and load the fictional PEGASUS sample: gate **CLEARED**, 6 of 6 accepted.

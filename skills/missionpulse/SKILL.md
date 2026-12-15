@@ -107,5 +107,5 @@ MCP endpoint (documented Forge pattern `https://mcp.atlassian.com/forge/<appId>`
 Before a client can connect, a site or org admin must turn on the app's tools under Atlassian Administration > Apps > Sites > your site >
 Connected apps (off by default). Then add it in an MCP client over HTTP, for example
 `claude mcp add --transport http missionpulse <url above>`, run `/mcp`, and approve the OAuth consent in the browser. The tools run with
-your own Jira permissions. Full steps, doc links and caveats: [docs/MCP_CONNECT.md](../../docs/MCP_CONNECT.md). No external MCP client has been
-tested yet. This file contains no install link and no credentials.
+your own Jira permissions. Full steps, doc links and caveats: [docs/MCP_CONNECT.md](../../docs/MCP_CONNECT.md). Claude Code has been
+tested over MCP: all 20 tools ran there (see docs/evidence/MCP_DEMO.md); other clients are untested. This file contains no install link and no credentials.

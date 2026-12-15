@@ -1,8 +1,8 @@
 # Connect an MCP client to MissionPulse
 
-**Status: tested with Claude Code over MCP (read + confirm-first write)**, on a Forge demo site, development v7.6.0, as reported by the owner:
-OAuth sign-in, `get-gate-status` (read) and `propose-revision-from-text` (dry run, then confirmation with the token). The recorded output is in
-`docs/evidence/MCP_DEMO.md`. **Nothing else is claimed:** no other MCP client, and no other tool over MCP, has been tried. The rest of this page is the
+**Status: tested with Claude Code over MCP: all 20 tools ran** (read, analyse, draft and confirm-first write), on a Forge demo site, development, project PEGRV
+(sample data). `get-gate-status` and `propose-revision-from-text` were recorded first (v7.6.0, owner report); the other 18 ran on 16 Dec 2026. The recorded output is in
+`docs/evidence/MCP_DEMO.md` (section 0c). `create-reverification-tasks` returned NOTHING_TO_CREATE, so its confirmed call was not exercised. **Nothing else is claimed:** no other MCP client has been tried. The rest of this page is the
 documented procedure plus unit-tested server behaviour (`test/mcp-registry.test.js`).
 Labels used here: **[documented]** = stated on an official Forge page; **[generic]** = a pattern Atlassian documents for its own first-party
 MCP server or that clients commonly use, *not* documented for Forge apps and *not* tested by us.
@@ -86,8 +86,8 @@ change the same parameter (D-033). The gate itself changes only when a project a
    calling (no user in the invocation), every write answers `NO_ACTOR` and writes nothing.
 
 The Forge pages do **not** say whether external MCP clients may call write-verb (`CREATE`) actions. **Tested:** Claude Code called
-`propose-revision-from-text` (dry run, then confirmed with the token) and it worked once the site admin had enabled the tools. The other three write
-tools are covered by unit tests and ran live in Rovo chat.
+`propose-revision-from-text` (dry run, then confirmed with the token) and it worked once the site admin had enabled the tools. `create-rid-for-gap` and `comment-on-evidence-issue` were also confirmed over MCP on PEGRV; `create-reverification-tasks` had nothing to create. All four are
+covered by unit tests and ran live in Rovo chat.
 
 **Warnings in the dry run (D-033).** The `propose-revision-from-text` plan can carry `warnings` (and the structured `overlappingProposals` and
 `fromValueWarnings`): another PROPOSED revision already changes the same parameter, or the stated "from" value differs from the baseline value (or the
