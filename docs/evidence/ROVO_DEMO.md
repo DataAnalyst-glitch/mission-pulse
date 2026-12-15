@@ -19,8 +19,7 @@ overdue RIDs plus the review-board summary. The answer shapes below were not cha
 - re-verification task creation (`create-reverification-tasks`, dry run, then confirmation) after an engineer recorded a REVERIFY_REQUIRED disposition.
 The re-verification flow created **1 task only after an engineer's REVERIFY_REQUIRED disposition** (none before). Full answer texts are not pasted, and the owner's report does not list every tool one by one.
 
-**Not individually recorded in Rovo (unit-tested; do not assume they were exercised):** `create-rid-for-gap`, `draft-rid-reminders`, `draft-board-minutes`.
-Nothing in this file claims Rovo output for those. Full answer texts are not pasted here. MCP clients are a separate matter: see `docs/MCP_CONNECT.md`.
+**Update, 16 Dec 2026 (owner's report, development environment, project PEGRV, sample data):** the remaining 13 tools were run in Rovo chat and returned correct live results: `get-missing-evidence`, `get-open-rids`, `get-impact-dispositions`, `get-traceability-gaps`, `get-revision-impact`, `compare-interface-revisions`, `get-mission-risk-summary`, `get-team-impact`, `get-mission-audit-trail`, `get-space-weather`, `draft-board-minutes`. `draft-rid-reminders` ran but found no overdue RIDs, so it drafted nothing. `create-rid-for-gap` gave a dry-run plan, then a confirmed write created RID PEGRV-9 ("RID: Traceability gap ACCEPTED_AGAINST_NON_ACTIVE_BASELINE on EV-001", Major, gate CDR, Open). None of these is claimed over MCP. One demo site, not an independent audit. Full answer texts are not pasted here. MCP clients are a separate matter: see `docs/MCP_CONNECT.md`.
 
 What the agent never does: accept or reject evidence, record an impact disposition, close a RID, clear a gate. It may create
 re-verification tasks, only after showing the dry-run plan and getting an explicit yes.

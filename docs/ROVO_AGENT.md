@@ -28,7 +28,7 @@ All 20, in four tiers (the same 20 are exposed over MCP):
 | Draft (3) | `draft-rid-reminders`, `suggest-impact-rationale`, `draft-board-minutes` |
 | Confirm-first write (4) | `propose-revision-from-text`, `create-reverification-tasks`, `create-rid-for-gap`, `comment-on-evidence-issue` |
 
-What each tool does, and which are verified live versus unit-tested only, is in [evidence/TOOLS.md](evidence/TOOLS.md). Seven tools are recorded as verified live; the other 13 are unit-tested only.
+What each tool does, and which are verified live versus unit-tested only, is in [evidence/TOOLS.md](evidence/TOOLS.md). All 20 tools have been exercised live in Rovo (2 also over MCP) and all 20 are covered by unit tests; `draft-rid-reminders` found no overdue RIDs, so it drafted nothing.
 
 ## What it will not do
 - Accept or reject evidence, record an impact disposition, close a RID, or clear a gate. It points you to the Mission Gate page and to Jira.

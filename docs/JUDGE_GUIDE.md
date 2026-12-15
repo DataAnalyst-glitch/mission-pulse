@@ -28,5 +28,5 @@ MissionPulse v7.7.0 is deployed to the production environment (app version 3.1.0
 
 ## What to remember
 - Humans decide. No tool accepts evidence, records a disposition, closes a RID or clears a gate.
-- 20 tools: 7 verified live and 13 unit-tested only ([evidence/TOOLS.md](evidence/TOOLS.md)). Publishing the Confluence pack was verified on development and on production once.
+- 20 tools: all exercised live in Rovo, 2 also over MCP, all 20 covered by the 170 unit tests; `draft-rid-reminders` found no overdue RIDs and drafted nothing ([evidence/TOOLS.md](evidence/TOOLS.md)). Publishing the Confluence pack was verified on development and on production once.
 - Not claimed: Teamwork Graph, live conjunction data, a Marketplace listing, or any NASA/ESA/ECSS compliance.
