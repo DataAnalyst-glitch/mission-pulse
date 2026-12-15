@@ -120,7 +120,7 @@
         <ol class="steps">
           <li>
             <h3><span class="step-n">1</span> Revision</h3>
-            <p>A supplier ICD revision is registered as <strong>Proposed</strong>. The Active baseline stays as it is.</p>
+            <p>A supplier ICD revision is proposed (status <strong>Proposed</strong>). The Active baseline stays as it is.</p>
           </li>
           <li>
             <h3><span class="step-n">2</span> Impact</h3>
@@ -217,10 +217,10 @@
         <p class="muted">Needs the app installed in a Jira site. The sample mission is fictional.</p>
         <ol class="judge">
           <li><strong>Load data (30 s).</strong> Open <strong>Mission Gate</strong> in a Jira project and choose "Load PEGASUS sample mission". Gate Overview shows <strong>CLEARED</strong>, 6 of 6 evidence accepted (fictional, labelled SAMPLE; pre-accepted so the demo starts clear).</li>
-          <li><strong>Propose a change (1 min).</strong> Revision Impact tab, "Use sample ICD-POWER-004", register it. It is <strong>Proposed</strong>: the gate stays CLEARED, but 4 items now show <em>Impact assessment required</em>.</li>
+          <li><strong>Propose a change (1 min).</strong> Revision Impact tab, "Use sample ICD-POWER-004", then choose "Propose revision". It is <strong>Proposed</strong>: the gate stays CLEARED, but 4 items now show <em>Impact assessment required</em>.</li>
           <li><strong>Ask an agent (1 min).</strong> In Rovo chat or an MCP client ask "What is the gate status for the mission? List every pending proposal." The answer names the pending proposal and its 4 items instead of an all-clear.</li>
           <li><strong>What-if (30 s).</strong> Ask "What happens to the gate if we activate the proposed revision?" (<code>what-if-activation</code>: CLEARED now, BLOCKED after; nothing saved).</li>
-          <li><strong>Humans decide (2 min).</strong> An engineer records a disposition per item (re-verify required, or no impact with a rationale); a project admin uses "Approve &amp; activate"; the gate turns <strong>BLOCKED</strong>; only re-verify items get tasks. Evidence can then be accepted only by a person other than its submitter, with a rationale.</li>
+          <li><strong>Humans decide (2 min).</strong> An engineer records a disposition per item (re-verify required, or no impact with a rationale); a project admin uses "Approve and activate ICD-POWER-004"; the gate turns <strong>BLOCKED</strong>; only re-verify items get tasks. Evidence can then be accepted only by a person other than its submitter, with a rationale.</li>
           <li><strong>Publish (optional, needs the Confluence install).</strong> Review Board tab, "Publish Gate Review Pack", choose a space: one Confluence page with the mission, gate, evidence matrix and Jira links.</li>
         </ol>
         <p class="muted small">Optional: ask the agent to propose a revision (dry-run plan, then confirm) and read the warning when proposals overlap.</p>
