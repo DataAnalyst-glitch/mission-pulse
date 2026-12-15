@@ -98,7 +98,7 @@ The fictional **PEGASUS** sample: baseline ICD-POWER-003, gate CDR, six evidence
 No Teamwork Graph, no live conjunction data, no Marketplace listing, no AI approving gates, no NASA/ESA/ECSS compliance. Gate names are "NASA-style / ESA-style" only.
 
 ## License
-MIT, see [LICENSE](LICENSE).
+License: MIT, see [LICENSE](LICENSE).
 
 ## Develop
 `npm install`, `npm test`, `forge lint`, `forge deploy --non-interactive -e development`. Decisions and scopes: [docs/decisions.md](docs/decisions.md). Working rules: [CLAUDE.md](CLAUDE.md). Agent skill text: [skills/missionpulse/SKILL.md](skills/missionpulse/SKILL.md).
