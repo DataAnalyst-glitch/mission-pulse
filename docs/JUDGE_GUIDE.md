@@ -7,10 +7,10 @@
 > - **PEGASUS** is the fictional sample mission loaded by the "Load PEGASUS sample mission" button. SAMPLE DATA, not a real mission.
 
 All data below is the fictional **PEGASUS** sample mission (baseline ICD-POWER-003, gate CDR, evidence EV-001 to EV-006). It describes no real spacecraft or supplier.
-MissionPulse v7.7.0 is deployed to the production environment (app version 3.1.0). The live checks recorded in the evidence files were done on the **development** environment; the Confluence publish was also verified once on production.
+MissionPulse v7.7.0 (the code version) is deployed to the production environment as Forge app version 3.1.0 (see D-036 in [decisions.md](decisions.md)). The live checks recorded in the evidence files were done on the **development** environment; the Confluence publish was also verified once on production.
 
 ## The path (one route, about 5 minutes)
-1. **Install.** Use the install link provided in the Devpost submission. (No install link is stored in this repository.) To try step 9, also install the app in Confluence on the same site and make sure at least one Confluence space exists.
+1. **Install.** Use the one-click install link in the [README](../README.md#install-one-click), choose your Jira site, no configuration needed. To try step 9, also install the app in Confluence on the same site and make sure at least one Confluence space exists.
 2. **Open a project.** Open an existing Jira software project, or create one.
 3. **Open Mission Gate.** Open the **Mission Gate** project page. The first time, Forge asks for permission: choose **Allow access**.
 4. **Load the sample.** Choose **Load PEGASUS sample mission**.
