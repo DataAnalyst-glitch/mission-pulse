@@ -19,4 +19,4 @@ It is shown as an advisory. If the feed is unavailable the app says unknown, not
 
 ## Data sources and naming
 Team impact comes from Jira assignees and components. Space weather comes from the one NOAA feed above. Gate names are "NASA-style / ESA-style" names.
-Production runs v7.7.0. The live checks recorded in `docs/evidence/` ran on the development environment.
+Production runs v7.7.0. The live checks recorded in `docs/evidence/` ran on the development environment. The one-click install link installs the production build; "Install from source" is only for building and running the app yourself in a development environment (see the README).
