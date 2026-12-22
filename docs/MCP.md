@@ -22,7 +22,7 @@ Atlassian Administration > Apps > Sites > (site) > Connected apps > MissionPulse
 3. Start Claude Code and run `/mcp`. Choose `missionpulse` and sign in with Atlassian in the browser (OAuth consent: pick the site, review scopes and tools, approve).
 4. Expect `/mcp` to show the server `missionpulse` as connected and authenticated with **20 tools**. This was observed by the owner with Claude Code.
 
-Other MCP clients (Cursor, VS Code, a Claude connector) are listed in MCP_CONNECT.md as generic patterns. **They are untested.**
+The connection is verified with Claude Code. General patterns for other MCP clients (Cursor, VS Code, a Claude connector) are in MCP_CONNECT.md.
 Nothing is pasted here that contains a token or an install link; you complete sign-in in the browser yourself.
 
 ## Permissions

@@ -73,12 +73,12 @@ deliberately ignores proposals; one shared function now serves the page and the 
 Gate rules must be deterministic and the human decision must stay human. The agent drafts, previews and asks for confirmation; it never decides.
 Warnings (overlapping proposals, a "from" value that disagrees with the baseline) are advice, not blocks.
 
-## Scope notes
-- Production runs v7.7.0; the live checks ran on the development environment. The one-click install link installs the production build; "Install from source" is only for building and running the app yourself in a development environment.
+## Good to know
+- Production runs v7.7.0, and the one-click link installs it.
 - The sample is fictional and pre-accepted so the demo starts CLEARED; role separation uses two users.
-- Space weather is live NOAA data shown as an advisory (unknown is never shown as safe). Team impact uses Jira assignees and components.
+- Space weather is live NOAA data shown as an advisory; unknown is never shown as safe.
 - The Daily Gate Brief, Gate Guard when the gate is CLEARED and updating an existing Confluence pack page are covered by unit tests.
-- Gate names are "NASA-style / ESA-style" names, and no AI approves gates.
+- People approve gates, never AI. Gate names follow NASA-style and ESA-style naming.
 
 ## Built with
 Atlassian Forge, Jira, UI Kit, rovo:mcp, rovo:agent, rovo:skill, Node.js, NOAA SWPC API

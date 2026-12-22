@@ -37,5 +37,5 @@ What each tool does, and how each was verified, is in [evidence/TOOLS.md](eviden
 - Fill in numbers it did not get from a tool. If a tool answers `NOT_CONFIGURED`, `UNAVAILABLE`, `CONSENT_REQUIRED` or `ERROR`, it says so.
 - Propose a revision for a user without "Administer projects" (`NO_PERMISSION`).
 
-## Limits
-Jira links in answers are relative (`/browse/KEY`); how they render depends on the Rovo surface. Rovo may paraphrase; the facts come from the tools.
+## Links and facts
+Jira links in answers are relative (`/browse/KEY`). Rovo words the answer; the facts come from the tools.
