@@ -1,23 +1,12 @@
 # MissionPulse
 
-Atlassian Forge app (Jira, UI Kit) for mission gate readiness. Version **7.7.0, deployed to the production environment** (Forge app, installed directly, not distributed through a marketplace). The one-click install link installs the production build; "Install from source" is only for building and running the app yourself in a development environment. Live checks below ran on the **development** environment.
+**A supplier changed one interface value. Is your satellite still ready for its review?**
 
-Website: https://dataanalyst-glitch.github.io/mission-pulse/ (landing page, 5-minute judge path, demo video)
+MissionPulse is an Atlassian Forge app that answers that inside Jira. It shows which test evidence a change puts in doubt, and keeps the review gate blocked until people have checked it.
 
-> **Names used**
-> - **MissionPulse** is the app.
-> - **mission-pulse** is its technical name on the Atlassian install page and in the Forge developer console. Same app.
-> - **Mission Gate** is the Jira project page the app adds (the page is named "Mission Gate").
-> - **PEGASUS** is the fictional sample mission loaded by the "Load PEGASUS sample mission" button. SAMPLE DATA, not a real mission.
-
-**A closed Jira task is not verified evidence.** A gate clears only when every evidence item is accepted by a human,
-verified against the current interface (ICD) revision, and no RID (Review Item Discrepancy) for the current gate is open.
-Humans decide gates; MissionPulse never accepts evidence, records an impact disposition, closes a RID or clears a gate.
+[Watch the demo](https://youtu.be/ZGbygS0IkJU) · [5-minute judge guide](docs/JUDGE_GUIDE.md) · [Website](https://dataanalyst-glitch.github.io/mission-pulse/) · [Status and verification](docs/STATUS.md) · Built for Codegeist 2026
 
 ![MissionPulse cover: requirement to evidence to gate decision, with the PDR to Launch gate line, Atlassian MCP with 20 tools, Rovo agent and "Human decides"](docs/assets/MissionPulse-cover3d.png)
-
-**Demo video:** <https://youtu.be/ZGbygS0IkJU>
-Category: Apps for Specialized Industries. Also aimed at: Best app with Atlassian MCP, Best Agents - Rovo.
 
 ## Install (one click)
 
@@ -25,22 +14,32 @@ Install MissionPulse on a Jira Cloud site in one click: [Install MissionPulse](h
 
 The first install asks you to approve the app's scopes. Then open **Mission Gate** in a Jira project, choose **Allow access**, and choose **Load PEGASUS sample mission**.
 
+## The problem
+
+A space mission passes a series of review gates before launch. Each gate depends on current, verified evidence. When a supplier changes an interface, a test that passed last month may no longer prove anything, yet its Jira task still says Done.
+
+**A closed Jira task is not verified evidence.** In MissionPulse a gate clears only when a person has accepted every evidence item, each one is verified against the current interface (ICD) revision, and no Review Item Discrepancy (RID) is open for that gate.
+
+## How it helps
+
+1. **See the impact.** A supplier change is stored as a proposal, and the evidence it touches is listed before the baseline moves.
+2. **Hold the gate.** Once the change is active, the gate stays BLOCKED while any affected item needs an assessment or a new test.
+3. **Clear it properly.** An engineer assesses each item, and someone other than the submitter accepts the new evidence.
+
+The same 20 tools serve a Rovo agent in Jira and, through Atlassian MCP, outside AI clients. MissionPulse never accepts evidence, records a disposition, closes a RID or clears a gate.
+
 ## Architecture
 
 ![MissionPulse architecture](docs/img/architecture.png)
 
 Jira holds the data and the gate is computed from it live; one set of 20 tools serves both the Rovo agent and the MCP server, the only external call is the NOAA space-weather feed, and people make every decision.
 
-## What it does (summary)
-When a supplier changes an interface (ICD) revision, MissionPulse shows which evidence is now stale, asks an engineer to assess the impact, and keeps the gate
-BLOCKED until a person has accepted current evidence. It adds a Rovo agent and an MCP server over the same 20 tools, a workflow validator, a daily brief and a Confluence pack.
-Humans decide every gate; the app never accepts evidence, records a disposition, closes a RID or clears a gate.
-
 ## Docs
 - [Judge guide (5-minute path)](docs/JUDGE_GUIDE.md)
 - [Rovo agent](docs/ROVO_AGENT.md), [MCP](docs/MCP.md) (full procedure: [MCP_CONNECT.md](docs/MCP_CONNECT.md))
 - [How MissionPulse uses Atlassian](docs/ATLASSIAN_USAGE.md)
 - [All 20 tools with verification status](docs/evidence/TOOLS.md), [evidence records](docs/evidence/)
+- [Status, versions and names](docs/STATUS.md)
 
 ## Features
 - **Mission Gate** project page (5 tabs): Gate Overview, Evidence Matrix, Revision Impact, Review Board, Audit Trail.
@@ -70,16 +69,6 @@ they never report "0 awaiting impact assessment" or an all-clear without it. The
 `https://mcp.atlassian.com/forge/3e9da7b7-dfeb-4f1e-9bbc-9a48c51d6b56`. It works only on a site where the app is installed, Rovo is active and a site admin
 has switched the tools on (Connected apps > MissionPulse > Tools; off by default). Connect steps: [docs/MCP_CONNECT.md](docs/MCP_CONNECT.md).
 
-## Verification (development environment, v7.7.0, Forge demo site)
-Verified by the owner on a live site (details in `docs/evidence/`):
-- **Rovo agent**: read, analyse, draft and confirm-first write answers, blocked-state answers, and re-verification task creation after an engineer's REVERIFY_REQUIRED disposition ([ROVO_DEMO.md](docs/evidence/ROVO_DEMO.md)).
-- **MCP via Claude Code**: OAuth sign-in and all 20 tools run over MCP, including confirmed writes on the fictional PEGRV project ([MCP_DEMO.md](docs/evidence/MCP_DEMO.md)).
-- **Gate Guard**: blocked a Gate Review issue's move to Done while the gate was BLOCKED.
-- **Onboarding**: "Set up your mission" on a fresh team-managed project adopted 3 labelled issues as MISSING evidence, and the gate showed BLOCKED 0% ([GATE_GUARD_ONBOARDING.md](docs/evidence/GATE_GUARD_ONBOARDING.md)).
-- **Publish Gate Review Pack**: created a Confluence page in a new space "Gate Reviews" with the mission, the gate (CLEARED, 6/6), the evidence matrix with Jira links, labelled SAMPLE DATA - FICTIONAL ([CONFLUENCE_DEMO.md](docs/evidence/CONFLUENCE_DEMO.md)). It was also verified on the **production** environment (v3.1.0, v7.7.0 code) on 15 Dec 2026, on one demo site with one space: Review Board > "Publish Gate Review Pack to Confluence" > choose a space > Publish returned "Page created", titled "MissionPulse Gate Review Pack: <mission name>". It needs the app installed in Confluence on the same site and at least one space.
-
-All 20 tools were run live in Rovo chat on the Forge demo site (the last 13 on 16 Dec 2026, project PEGRV, sample data). **All 20 also ran over MCP** from Claude Code (development, PEGRV): `get-gate-status`, `get-missing-evidence`, `get-open-rids`, `get-impact-dispositions`, `get-traceability-gaps`, `get-revision-impact`, `compare-interface-revisions`, `get-mission-risk-summary`, `get-team-impact`, `get-mission-audit-trail`, `get-space-weather`, `what-if-activation`, `get-board-questions`, `draft-rid-reminders`, `suggest-impact-rationale`, `draft-board-minutes`, `create-reverification-tasks` (nothing to create), `create-rid-for-gap`, `comment-on-evidence-issue` and `propose-revision-from-text`. All 20 are covered by the 170 unit tests (`npm test`). `draft-rid-reminders` ran and found no overdue RIDs, so it drafted nothing. `create-rid-for-gap` created RIDs PEGRV-9 (Rovo) and PEGRV-10 (MCP) after a dry run and confirmation. Details: [docs/evidence/TOOLS.md](docs/evidence/TOOLS.md).
-
 ## Install from source (development environment)
 1. `npm install`, then `forge deploy --non-interactive -e development`.
 2. `forge install -e development --product jira --site <your-site>.atlassian.net` (you run this yourself; the first install asks to approve the scopes). To use "Publish Gate Review Pack", also install on Confluence (a Confluence space must exist to publish into): `forge install -e development --product confluence --site <your-site>.atlassian.net`.
@@ -99,7 +88,7 @@ Optional: ask the agent to propose a revision (dry-run plan, then confirm) and r
 The fictional **PEGASUS** sample: baseline ICD-POWER-003, gate CDR, six evidence items EV-001 to EV-006 (Sensors, GNC, Structures, Power, Thermal, Power) covering `sensor.fov`, `gnc.control_gain`, `dock.clearance_deg`, `power.budget_w`, `thermal.max_c`, `power.redundancy`. Sample revision ICD-POWER-004: `sensor.fov: 60 deg -> 75 deg`, `power.budget_w: 85 -> 92`, `power.redundancy: single string -> hot standby`. `tools/seed-pegasus.mjs` is a dry-run seed helper (needs your own credentials in env vars to apply; none are stored).
 
 ## Scope notes
-- Production runs v7.7.0; the live checks above ran on the development environment, and publishing the pack was also run on production (15 Dec 2026). The `rovo:mcp` module is documented as Preview, and a site admin switches the MCP tools on.
+- Production runs v7.7.0; the live checks in [docs/STATUS.md](docs/STATUS.md) ran on the development environment, and publishing the pack was also run on production (15 Dec 2026). The `rovo:mcp` module is documented as Preview, and a site admin switches the MCP tools on.
 - Role separation (submitter vs acceptor) uses two users. The sample is pre-accepted and says so in its acceptance record.
 - Jira links in agent answers are relative (`/browse/KEY`).
 - Baseline parameter values exist once a revision has set them, so the "from" check often answers "unknown parameter".
