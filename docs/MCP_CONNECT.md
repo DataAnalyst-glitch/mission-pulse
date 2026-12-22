@@ -60,7 +60,7 @@ No one-click deeplink is provided: its format is not in the Atlassian pages we r
 **Claude connector [generic]**: in Claude settings, add a custom connector and paste the URL above, then sign in when the browser opens.
 
 Other clients: "check your client's docs" (the hello-world page says exact steps vary). Claude Code completed the OAuth step (`/mcp` showed
-"Signed in and connected to missionpulse"); whether any other client does is untested.
+"Signed in and connected to missionpulse"); Claude Code is the client this was tested with.
 
 ## Tools by tier (20, all in the `rovo:mcp` module)
 | Tier | Tools | Effect |
