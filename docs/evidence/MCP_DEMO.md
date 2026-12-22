@@ -26,7 +26,7 @@ link, no account or cloud ids, no emails. **Scope of this evidence: one client (
 2. Call again with that token returned `DONE`, outcome `PROPOSED`.
 3. A follow-up `get-gate-status` showed `otherPendingProposals` = [ICD-POWER-005, ICD-POWER-006] (names only) and the gate still CLEARED.
 
-**Gaps seen in this run** (fixed in the next development build, see D-033; not yet re-run in a client):
+**Gaps seen in this run** (fixed in the next development build, see D-033; re-run on v7.7.0 in section 0b below):
 (a) other pending proposals were listed by name only; (b) no warning that ICD-POWER-004, -005 and -006 all change `sensor.fov`; (c) the stated "from" value
 (80) was not compared with the baseline value.
 
