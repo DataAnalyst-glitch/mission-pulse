@@ -10,7 +10,7 @@ All data below is the fictional **PEGASUS** sample mission (baseline ICD-POWER-0
 MissionPulse v7.7.0 (the code version) is deployed to the production environment as Forge app version 3.1.0 (see D-036 in [decisions.md](decisions.md)). The live checks recorded in the evidence files were done on the **development** environment; the Confluence publish was also verified once on production.
 
 ## The path (one route, about 5 minutes)
-1. **Install.** Use the one-click install link in the [README](../README.md#install-one-click), choose your Jira site, no configuration needed. To try step 9, also install the app in Confluence on the same site and make sure at least one Confluence space exists.
+1. **Install.** Use the one-click install link in the [README](../README.md#install-one-click), choose your Jira site and approve the permissions. To try step 9, also install the app in Confluence on the same site and make sure at least one Confluence space exists.
 2. **Open a project.** Open an existing Jira software project, or create one.
 3. **Open Mission Gate.** Open the **Mission Gate** project page. The first time, Forge asks for permission: choose **Allow access**.
 4. **Load the sample.** Choose **Load PEGASUS sample mission**.
