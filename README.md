@@ -87,14 +87,12 @@ Optional: ask the agent to propose a revision (dry-run plan, then confirm) and r
 ## Test data
 The fictional **PEGASUS** sample: baseline ICD-POWER-003, gate CDR, six evidence items EV-001 to EV-006 (Sensors, GNC, Structures, Power, Thermal, Power) covering `sensor.fov`, `gnc.control_gain`, `dock.clearance_deg`, `power.budget_w`, `thermal.max_c`, `power.redundancy`. Sample revision ICD-POWER-004: `sensor.fov: 60 deg -> 75 deg`, `power.budget_w: 85 -> 92`, `power.redundancy: single string -> hot standby`. `tools/seed-pegasus.mjs` is a dry-run seed helper (needs your own credentials in env vars to apply; none are stored).
 
-## Scope notes
-- Production runs v7.7.0; the live checks in [docs/STATUS.md](docs/STATUS.md) ran on the development environment, and publishing the pack was also run on production (15 Dec 2026). The `rovo:mcp` module is documented as Preview, and a site admin switches the MCP tools on.
-- Role separation (submitter vs acceptor) uses two users. The sample is pre-accepted and says so in its acceptance record.
-- Jira links in agent answers are relative (`/browse/KEY`).
-- Baseline parameter values exist once a revision has set them, so the "from" check often answers "unknown parameter".
-- Space weather is one NOAA feed shown as an advisory; unknown is never shown as safe. Team impact comes from Jira assignees and components.
-- The daily brief and Gate Guard's CLEARED path are covered by unit tests. Updating an existing pack page is covered by unit tests.
-- No AI approves a gate. Gate names are "NASA-style / ESA-style" names.
+## Good to know
+- Production runs v7.7.0. What was checked, and where, is in [docs/STATUS.md](docs/STATUS.md). A site admin switches the MCP tools on.
+- The submitter of evidence cannot accept it, so role separation needs two users. The fictional sample is pre-accepted and says so in its acceptance record.
+- Space weather is live NOAA data shown as an advisory; unknown is never shown as safe. Team impact comes from Jira assignees and components.
+- The daily brief, Gate Guard's CLEARED path and updating an existing pack page are covered by unit tests.
+- People approve gates, never AI. Gate names follow NASA-style and ESA-style naming.
 
 ## License
 License: MIT, see [LICENSE](LICENSE).
